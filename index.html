@@ -1,0 +1,2192 @@
+<!DOCTYPE html>
+<html lang="uk" class="h-full select-none">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Word Matcher — Перевірка слів</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <!-- Стилі вбудовані у файл: сторінка не звертається до інтернету -->
+  <style>
+*,::before,::after{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb;--tw-translate-x:0;--tw-translate-y:0;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-backdrop-blur: }
+::backdrop{--tw-translate-x:0;--tw-translate-y:0;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000}
+html,:host{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";-webkit-tap-highlight-color:transparent}
+body{margin:0;line-height:inherit}
+hr{height:0;color:inherit;border-top-width:1px}
+abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}
+h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}
+a{color:inherit;text-decoration:inherit}
+b,strong{font-weight:bolder}
+code,kbd,samp,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;font-size:1em}
+small{font-size:80%}
+sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}
+sub{bottom:-0.25em}
+sup{top:-0.5em}
+table{text-indent:0;border-color:inherit;border-collapse:collapse}
+button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}
+button,select{text-transform:none}
+button,input:where([type='button']),input:where([type='reset']),input:where([type='submit']){-webkit-appearance:button;background-color:transparent;background-image:none}
+:-moz-focusring{outline:auto}
+:-moz-ui-invalid{box-shadow:none}
+progress{vertical-align:baseline}
+::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}
+[type='search']{-webkit-appearance:textfield;outline-offset:-2px}
+::-webkit-search-decoration{-webkit-appearance:none}
+::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}
+summary{display:list-item}
+blockquote,dl,dd,h1,h2,h3,h4,h5,h6,hr,figure,p,pre{margin:0}
+fieldset{margin:0;padding:0}
+legend{padding:0}
+ol,ul,menu{list-style:none;margin:0;padding:0}
+dialog{padding:0}
+textarea{resize:vertical}
+input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}
+button,[role="button"]{cursor:pointer}
+:disabled{cursor:default}
+img,svg,video,canvas,audio,iframe,embed,object{display:block;vertical-align:middle}
+img,video{max-width:100%;height:auto}
+[hidden]:where(:not([hidden="until-found"])){display:none}
+.absolute{position:absolute}
+.fixed{position:fixed}
+.relative{position:relative}
+.top-24{top:6rem}
+.z-10{z-index:10}
+.z-20{z-index:20}
+.z-30{z-index:30}
+.z-50{z-index:50}
+.mt-0\.5{margin-top:0.125rem}
+.mx-auto{margin-left:auto;margin-right:auto}
+.flex{display:flex}
+.grid{display:grid}
+.inline-block{display:inline-block}
+.hidden{display:none}
+.h-11{height:2.75rem}
+.h-\[100dvh\]{height:100dvh}
+.h-full{height:100%}
+.max-h-28{max-height:7rem}
+.max-h-\[100dvh\]{max-height:100dvh}
+.max-h-\[72px\]{max-height:72px}
+.max-w-5xl{max-width:64rem}
+.max-w-\[92vw\]{max-width:92vw}
+.max-w-md{max-width:28rem}
+.min-h-0{min-height:0px}
+.min-w-0{min-width:0px}
+.w-11{width:2.75rem}
+.w-full{width:100%}
+.flex-1{flex:1 1 0%}
+.flex-col{flex-direction:column}
+.flex-none{flex:none}
+.flex-shrink-0{flex-shrink:0}
+.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.items-center{align-items:center}
+.justify-between{justify-content:space-between}
+.justify-center{justify-content:center}
+.justify-end{justify-content:flex-end}
+.gap-1{gap:0.25rem}
+.gap-1\.5{gap:0.375rem}
+.gap-2{gap:0.5rem}
+.gap-\[clamp\(28px\,7\.5vw\,104px\)\]{gap:clamp(28px,7.5vw,104px)}
+.gap-\[clamp\(3px\,0\.75dvh\,9px\)\]{gap:clamp(3px,0.75dvh,9px)}
+.space-y-1>:not([hidden])~:not([hidden]){margin-top:0.25rem;margin-bottom:0px}
+.space-y-1\.5>:not([hidden])~:not([hidden]){margin-top:0.375rem;margin-bottom:0px}
+.space-y-3>:not([hidden])~:not([hidden]){margin-top:0.75rem;margin-bottom:0px}
+.space-y-3\.5>:not([hidden])~:not([hidden]){margin-top:0.875rem;margin-bottom:0px}
+.overflow-hidden{overflow:hidden}
+.overflow-y-auto{overflow-y:auto}
+.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.whitespace-nowrap{white-space:nowrap}
+.border-emerald-500\/30{border-color:rgb(16 185 129 / 0.3)}
+.border-emerald-800\/40{border-color:rgb(6 95 70 / 0.4)}
+.border-rose-500{border-color:rgb(244 63 94 / 1)}
+.border-sky-400{border-color:rgb(56 189 248 / 1)}
+.border-slate-600{border-color:rgb(71 85 105 / 1)}
+.border-slate-700{border-color:rgb(51 65 85 / 1)}
+.border-slate-700\/70{border-color:rgb(51 65 85 / 0.7)}
+.border-slate-800{border-color:rgb(30 41 59 / 1)}
+.border-slate-800\/80{border-color:rgb(30 41 59 / 0.8)}
+.rounded-2xl{border-radius:1rem}
+.rounded-full{border-radius:9999px}
+.rounded-lg{border-radius:0.5rem}
+.rounded-md{border-radius:0.375rem}
+.rounded-xl{border-radius:0.75rem}
+.bg-emerald-500\/10{background-color:rgb(16 185 129 / 0.1)}
+.bg-emerald-600{background-color:rgb(5 150 105 / 1)}
+.bg-rose-950\/40{background-color:rgb(76 5 25 / 0.4)}
+.bg-sky-950\/50{background-color:rgb(8 47 73 / 0.5)}
+.bg-slate-700{background-color:rgb(51 65 85 / 1)}
+.bg-slate-800{background-color:rgb(30 41 59 / 1)}
+.bg-slate-800\/70{background-color:rgb(30 41 59 / 0.7)}
+.bg-slate-800\/90{background-color:rgb(30 41 59 / 0.9)}
+.bg-slate-800\/95{background-color:rgb(30 41 59 / 0.95)}
+.bg-slate-900{background-color:rgb(15 23 42 / 1)}
+.bg-slate-900\/50{background-color:rgb(15 23 42 / 0.5)}
+.bg-slate-900\/90{background-color:rgb(15 23 42 / 0.9)}
+.bg-slate-950\/70{background-color:rgb(2 6 23 / 0.7)}
+.bg-slate-950\/85{background-color:rgb(2 6 23 / 0.85)}
+.border{border-width:1px}
+.border-b{border-bottom-width:1px}
+.border-t{border-top-width:1px}
+.p-0\.5{padding:0.125rem}
+.p-1\.5{padding:0.375rem}
+.p-2\.5{padding:0.625rem}
+.p-3{padding:0.75rem}
+.p-4{padding:1rem}
+.p-5{padding:1.25rem}
+.pr-1{padding-right:0.25rem}
+.pt-1{padding-top:0.25rem}
+.px-2{padding-left:0.5rem;padding-right:0.5rem}
+.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}
+.px-3{padding-left:0.75rem;padding-right:0.75rem}
+.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}
+.px-4{padding-left:1rem;padding-right:1rem}
+.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}
+.py-1{padding-top:0.25rem;padding-bottom:0.25rem}
+.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}
+.py-2{padding-top:0.5rem;padding-bottom:0.5rem}
+.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}
+.text-2xl{font-size:1.5rem;line-height:2rem}
+.text-\[11px\]{font-size:11px}
+.text-\[13px\]{font-size:13px}
+.text-base{font-size:1rem;line-height:1.5rem}
+.text-lg{font-size:1.125rem;line-height:1.75rem}
+.text-sm{font-size:0.875rem;line-height:1.25rem}
+.text-xs{font-size:0.75rem;line-height:1rem}
+.text-center{text-align:center}
+.text-left{text-align:left}
+.text-right{text-align:right}
+.font-bold{font-weight:700}
+.font-medium{font-weight:500}
+.font-normal{font-weight:400}
+.font-semibold{font-weight:600}
+.italic{font-style:italic}
+.uppercase{text-transform:uppercase}
+.leading-none{line-height:1}
+.leading-tight{line-height:1.25}
+.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / 1)}
+.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / 1)}
+.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133 / 1)}
+.text-sky-400{--tw-text-opacity:1;color:rgb(56 189 248 / 1)}
+.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249 / 1)}
+.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / 1)}
+.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / 1)}
+.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / 1)}
+.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / 1)}
+.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / 1)}
+.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / 1)}
+.opacity-45{opacity:0.45}
+.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}
+.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}
+.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}
+.shadow-emerald-600\/20{--tw-shadow-color:rgb(5 150 105 / 0.2);--tw-shadow:var(--tw-shadow-colored)}
+.ring-sky-500\/35{--tw-ring-color:rgb(14 165 233 / 0.35)}
+.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}
+.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter,backdrop-filter;transition-timing-function:cubic-bezier(0.4,0,0.2,1);transition-duration:150ms}
+.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x),var(--tw-translate-y))}
+.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur);backdrop-filter:var(--tw-backdrop-blur)}
+.cursor-default{cursor:default}
+.cursor-pointer{cursor:pointer}
+.inset-0{inset:0px}
+.left-1\/2{left:50%}
+.pointer-events-none{pointer-events:none}
+.select-none{-webkit-user-select:none;user-select:none}
+.tracking-wider{letter-spacing:0.05em}
+.focus\:border-emerald-400:focus{border-color:rgb(52 211 153 / 1)}
+.focus\:border-emerald-500:focus{border-color:rgb(16 185 129 / 1)}
+.hover\:border-sky-500:hover{border-color:rgb(14 165 233 / 1)}
+.hover\:border-slate-500:hover{border-color:rgb(100 116 139 / 1)}
+.active\:bg-slate-500:active{background-color:rgb(100 116 139 / 1)}
+.hover\:bg-emerald-500:hover{background-color:rgb(16 185 129 / 1)}
+.hover\:bg-slate-600:hover{background-color:rgb(71 85 105 / 1)}
+.hover\:bg-slate-700:hover{background-color:rgb(51 65 85 / 1)}
+.last\:border-0:last-child{border-width:0px}
+.hover\:text-slate-200:hover{--tw-text-opacity:1;color:rgb(226 232 240 / 1)}
+.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / 1)}
+.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}
+@media (min-width: 390px){.min-\[390px\]\:text-xs{font-size:0.75rem;line-height:1rem}}
+@media (min-width: 440px){.min-\[440px\]\:inline{display:inline}}
+@media (min-width: 640px){.sm\:px-3{padding-left:0.75rem;padding-right:0.75rem}.sm\:px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.sm\:px-5{padding-left:1.25rem;padding-right:1.25rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}
+
+  </style>
+  <style>
+    /* Фіксація на повну висоту екрана (100dvh) та повна заборона прокрутки сторінки */
+    html, body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Картка слова: вимкнення системних жестів браузера для точного малювання стрілок */
+    .word-card {
+      touch-action: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.2s ease, box-shadow 0.15s ease;
+    }
+
+    /* Плавна бігуча строка (Ping-Pong Marquee) для слів і фраз, що перевищують ширину картки */
+    @keyframes pingPongMarquee {
+      0%, 15% {
+        transform: translateX(0px);
+      }
+      45%, 60% {
+        transform: translateX(var(--marquee-offset, 0px));
+      }
+      90%, 100% {
+        transform: translateX(0px);
+      }
+    }
+
+    .animate-marquee {
+      animation: pingPongMarquee var(--marquee-duration, 4.5s) ease-in-out infinite;
+      will-change: transform;
+    }
+
+    /* Анімація струшування при помилковій парі */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-5px); }
+      40%, 80% { transform: translateX(5px); }
+    }
+
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+
+    /* Тонкий скролбар для списку помилок у модальному вікні */
+    .custom-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.5);
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #475569;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="h-[100dvh] max-h-[100dvh] flex flex-col overflow-hidden bg-slate-900 text-slate-100">
+
+  <!-- ДВОРЯДКОВА АДАПТИВНА ШАПКА ЗІ ЗБІЛЬШЕНИМ ШРИФТОМ ІНТЕРФЕЙСУ -->
+  <header class="flex flex-col gap-1.5 px-2.5 py-2 bg-slate-800/95 border-b border-slate-700/70 flex-none z-30">
+    <!-- Рядок 1: Логотип, вибір словника на всю доступну ширину, кнопки звуку та перезапуску -->
+    <div class="max-w-5xl w-full mx-auto flex items-center justify-between gap-2">
+      <span class="text-sm sm:text-base font-bold text-emerald-400 whitespace-nowrap flex items-center gap-1 flex-shrink-0">
+        ⚡ Word Matcher
+      </span>
+
+      <select id="datasetSelect" aria-label="Вибір словника" class="text-[13px] sm:text-sm font-medium bg-slate-700 text-slate-100 border border-slate-600 rounded-lg px-2.5 py-1 flex-1 min-w-0 focus:outline-none focus:border-emerald-400 cursor-pointer">
+        <option value="en">🇬🇧 Англійська</option>
+        <option value="pl">🇵🇱 Польська</option>
+        <option value="file">📁 Файл (.txt, .doc, .docx, .gdoc)</option>
+        <option value="url">🔗 За посиланням URL</option>
+        <option value="gdoc">📄 Google Docs</option>
+      </select>
+      <input type="file" id="fileInput" accept=".txt,.csv,.doc,.docx,.gdoc,text/plain,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="hidden">
+
+      <div class="flex items-center gap-1.5 flex-shrink-0">
+        <button id="soundToggleBtn" onclick="toggleSound()" title="Звукові ефекти" class="p-1.5 text-sm rounded-lg bg-slate-700 hover:bg-slate-600 active:bg-slate-500 text-slate-100 border border-slate-600 transition leading-none">
+          🔊
+        </button>
+        <button onclick="restartSession()" title="Перезапустити сесію" class="p-1.5 text-sm rounded-lg bg-slate-700 hover:bg-slate-600 active:bg-slate-500 text-slate-100 border border-slate-600 transition leading-none">
+          🔄
+        </button>
+      </div>
+    </div>
+
+    <!-- Рядок 2: Перемикач режимів приховування та лічильники прогресу/точності -->
+    <div class="max-w-5xl w-full mx-auto flex items-center justify-between gap-1.5">
+      <div class="flex items-center bg-slate-900/90 p-0.5 rounded-lg border border-slate-700 flex-shrink-0">
+        <button id="modeAllBtn" onclick="setHideMode('none')" class="text-[11px] min-[390px]:text-xs sm:text-sm font-medium px-2 sm:px-3 py-1 rounded-md whitespace-nowrap transition bg-emerald-600 text-white shadow-sm">
+          👁️ Всі
+        </button>
+        <button id="modeLeftBtn" onclick="setHideMode('left')" class="text-[11px] min-[390px]:text-xs sm:text-sm font-medium px-2 sm:px-3 py-1 rounded-md whitespace-nowrap transition text-slate-300 hover:text-white">
+          🙈 Сховати ліво
+        </button>
+        <button id="modeRightBtn" onclick="setHideMode('right')" class="text-[11px] min-[390px]:text-xs sm:text-sm font-medium px-2 sm:px-3 py-1 rounded-md whitespace-nowrap transition text-slate-300 hover:text-white">
+          🙈 Сховати право
+        </button>
+      </div>
+
+      <div class="flex items-center gap-1.5 text-[11px] min-[390px]:text-xs sm:text-sm font-semibold whitespace-nowrap text-slate-200 flex-shrink-0">
+        <span>
+          <span class="hidden min-[440px]:inline text-slate-400 font-normal">Пакет: </span><span id="batchInfo" class="text-emerald-400">1/60</span>
+        </span>
+        <span class="text-slate-600">|</span>
+        <span>
+          <span class="hidden min-[440px]:inline text-slate-400 font-normal">Точність: </span><span id="accuracyInfo" class="text-sky-400">100%</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- СПЛИВАЮЧЕ ПОВІДОМЛЕННЯ (ЗАМІСТЬ ALERT) -->
+  <div id="toastBanner" style="z-index:60" class="hidden fixed top-24 left-1/2 -translate-x-1/2 z-50 bg-slate-800 border border-slate-600 text-slate-100 text-xs sm:text-sm px-4 py-2 rounded-xl shadow-2xl flex items-center gap-2 max-w-[92vw]">
+    <span id="toastIcon">ℹ️</span>
+    <span id="toastMessage">Повідомлення</span>
+  </div>
+
+  <!-- ГОЛОВНА ІГРОВА ЗОНА З АВТОМАТИЧНИМ МАСШТАБУВАННЯМ ПО ВЕРТИКАЛІ -->
+  <main id="board" class="flex-1 min-h-0 w-full max-w-5xl mx-auto px-2.5 sm:px-5 py-2 flex flex-col justify-center overflow-hidden relative select-none">
+
+    <!-- SVG полотно для плавних S-подібних кривих Безьє -->
+    <svg id="svgCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-20" style="touch-action: none;">
+      <defs>
+        <!-- Наконечник активної лінії під час ведення -->
+        <marker id="arrow-active" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+        </marker>
+        <!-- Наконечник правильної зеленої стрілки -->
+        <marker id="arrow-correct" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+        </marker>
+        <!-- Наконечник помилкової червоної стрілки -->
+        <marker id="arrow-wrong" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+        </marker>
+      </defs>
+
+      <!-- Тимчасова пунктирна крива перетягування -->
+      <path id="dragPath" class="hidden" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#arrow-active)"/>
+    </svg>
+
+    <!-- ДВІ КОЛОНКИ ЗІ ЗБІЛЬШЕНОЮ ВІДСТАННЮ МІЖ СТОВПЦЯМИ -->
+    <div class="grid grid-cols-2 h-full min-h-0 w-full gap-[clamp(28px,7.5vw,104px)] z-10">
+      <div id="leftColumn" class="flex flex-col h-full min-h-0 justify-between gap-[clamp(3px,0.75dvh,9px)] min-w-0"></div>
+      <div id="rightColumn" class="flex flex-col h-full min-h-0 justify-between gap-[clamp(3px,0.75dvh,9px)] min-w-0"></div>
+    </div>
+
+  </main>
+
+  <!-- НИЖНІЙ СТАТУС-БАР ЗІ ЗБІЛЬШЕНИМ ШРИФТОМ -->
+  <footer class="bg-slate-800/90 border-t border-slate-700/70 px-3 py-1.5 text-xs sm:text-sm text-slate-300 flex-none z-30">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
+      <span class="truncate">💡 Потягніть від слова до перекладу або натисніть по черзі</span>
+      <span id="streakBadge" class="hidden text-amber-400 font-semibold whitespace-nowrap flex-shrink-0">🔥 Серія: 0</span>
+    </div>
+  </footer>
+
+  <!-- МОДАЛЬНЕ ВІКНО ПІДСУМКІВ ПАКЕТУ -->
+  <div id="statsModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-5 shadow-2xl text-center space-y-3.5">
+      <div class="w-11 h-11 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 rounded-full flex items-center justify-center mx-auto text-2xl">
+        🎉
+      </div>
+
+      <div>
+        <h2 class="text-lg sm:text-xl font-bold text-white">Пакет завершено!</h2>
+        <p class="text-xs sm:text-sm text-slate-400 mt-0.5">Статистика поточного набору з 10 слів:</p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-2 bg-slate-800/70 p-3 rounded-xl border border-slate-700/70 text-center">
+        <div>
+          <div class="text-[11px] text-slate-400 uppercase tracking-wider font-semibold">Пар</div>
+          <div id="modalPairsCount" class="text-base sm:text-lg font-bold text-slate-100">10</div>
+        </div>
+        <div>
+          <div class="text-[11px] text-slate-400 uppercase tracking-wider font-semibold">Помилок</div>
+          <div id="modalErrorsCount" class="text-base sm:text-lg font-bold text-rose-400">0</div>
+        </div>
+        <div>
+          <div class="text-[11px] text-slate-400 uppercase tracking-wider font-semibold">Точність</div>
+          <div id="modalBatchAccuracy" class="text-base sm:text-lg font-bold text-emerald-400">100%</div>
+        </div>
+      </div>
+
+      <div class="text-xs sm:text-sm text-slate-300">
+        Загальна точність сесії: <span id="modalSessionAccuracy" class="font-bold text-sky-400">100%</span>
+      </div>
+
+      <!-- Перелік слів із помилками в поточному пакеті -->
+      <div id="mistakesReviewBox" class="hidden text-left bg-slate-950/70 border border-slate-800 rounded-xl p-2.5 space-y-1.5">
+        <div class="text-xs font-semibold text-rose-400 flex items-center gap-1">
+          <span>⚠️</span> Варто повторити (були помилки):
+        </div>
+        <ul id="mistakesList" class="text-xs sm:text-sm text-slate-300 space-y-1 max-h-28 overflow-y-auto custom-scroll pr-1"></ul>
+      </div>
+
+      <div class="flex gap-2 pt-1">
+        <button onclick="restartSession()" class="flex-1 px-3 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium rounded-xl text-xs sm:text-sm transition border border-slate-700">
+          Перезапустити
+        </button>
+        <button onclick="nextBatch()" class="flex-1 px-3 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold rounded-xl text-xs sm:text-sm transition shadow-lg shadow-emerald-600/20">
+          Наступні 10 слів ➔
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- МОДАЛЬНЕ ВІКНО ЗАВАНТАЖЕННЯ ЗА ПОСИЛАННЯМ URL -->
+  <div id="urlModal" class="hidden fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-3">
+      <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+        <span id="urlModalIcon">🔗</span> <span id="urlModalTitle">Завантажити словник за посиланням (URL)</span>
+      </h3>
+      <p id="urlModalText" class="text-xs sm:text-sm text-slate-400">Вставте пряме посилання на текстовий файл (наприклад, GitHub RAW URL) або на документ Google Docs у форматі <code class="text-sky-400">фраза - переклад</code>:</p>
+      <input type="url" id="urlInput" placeholder="https://raw.githubusercontent.com/.../words.txt" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-xs sm:text-sm text-slate-100 focus:outline-none focus:border-emerald-500">
+      <p id="urlError" class="hidden text-xs sm:text-sm" style="color:#fda4af;line-height:1.45"></p>
+      <div class="flex justify-end gap-2 pt-1">
+        <button onclick="closeUrlModal()" class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs sm:text-sm font-medium rounded-xl">Скасувати</button>
+        <button onclick="loadFromUrl()" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold rounded-xl">Завантажити</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. ЧИСТІ ВБУДОВАНІ СЛОВНИКИ (600 РЕАЛЬНИХ СЛІВ ТА ФРАЗ БЕЗ ЦИФР)
+    // =========================================================================
+    const BUILTIN_EN = [
+      ["ability", "здатність / вміння"], ["about", "про / близько"], ["above", "вище / над"], ["abroad", "за кордоном"], ["absence", "відсутність"],
+      ["absolute", "абсолютний"], ["accept", "приймати"], ["access", "доступ"], ["accident", "нещасний випадок"], ["accommodation", "житло / проживання"],
+      ["accomplish", "виконувати / досягати"], ["according", "згідно з"], ["account", "рахунок / обліковий запис"], ["accurate", "точний"], ["achieve", "досягати"],
+      ["achievement", "досягнення"], ["across", "через / навпроти"], ["action", "дія"], ["active", "активний"], ["activity", "діяльність"],
+      ["actually", "насправді"], ["addition", "додавання / доповнення"], ["address", "адреса"], ["administration", "адміністрація"], ["admire", "захоплюватися"],
+      ["admit", "визнавати / допускати"], ["adult", "дорослий"], ["advance", "просування / аванс"], ["advantage", "перевага"], ["adventure", "пригода"],
+      ["advertisement", "оголошення / реклама"], ["advice", "порада"], ["advise", "радити"], ["affair", "справа / подія"], ["afford", "дозволити собі"],
+      ["afraid", "наляканий"], ["after", "після"], ["afternoon", "час після полудня"], ["again", "знову"], ["against", "проти"],
+      ["agency", "агентство"], ["agenda", "порядок денний"], ["agree", "погоджуватися"], ["agreement", "угода / згода"], ["ahead", "попереду"],
+      ["airport", "аеропорт"], ["alarm", "тривога / будильник"], ["alive", "живий"], ["allow", "дозволяти"], ["almost", "майже"],
+      ["alone", "наодинці / сам"], ["along", "уздовж"], ["aloud", "вголос"], ["already", "вже"], ["although", "хоча"],
+      ["always", "завжди"], ["amazing", "дивовижний"], ["ambition", "амбіція / прагнення"], ["among", "серед"], ["amount", "кількість / сума"],
+      ["ancient", "стародавній"], ["anger", "гнів"], ["angle", "кут"], ["animal", "тварина"], ["anniversary", "річниця"],
+      ["announce", "оголошувати"], ["annoy", "дратувати"], ["another", "інший / ще один"], ["answer", "відповідь"], ["anxious", "тривожний / стурбований"],
+      ["anyone", "будь-хто"], ["anything", "будь-що"], ["anyway", "у будь-якому разі"], ["anywhere", "будь-де"], ["apart", "окремо"],
+      ["apartment", "квартира"], ["apologize", "вибачатися"], ["apparent", "очевидний"], ["appear", "з'являтися"], ["appearance", "зовнішність / поява"],
+      ["appetite", "апетит"], ["apple", "яблуко"], ["application", "заява / додаток"], ["apply", "застосовувати / подавати заяву"], ["appointment", "зустріч / запис на прийом"],
+      ["appreciate", "цінувати"], ["approach", "підхід / наближатися"], ["appropriate", "відповідний / доречний"], ["approval", "схвалення"], ["area", "площа / район"],
+      ["argue", "сперечатися"], ["argument", "суперечка / аргумент"], ["arise", "виникати"], ["around", "навколо"], ["arrange", "організовувати / домовлятися"],
+      ["arrival", "прибуття"], ["arrive", "прибувати"], ["article", "стаття"], ["artificial", "штучний"], ["artist", "художник / митець"],
+      ["ashamed", "присоромлений"], ["aside", "вбік / осторонь"], ["asleep", "сплячий"], ["aspect", "аспект / сторона"], ["assist", "допомагати"],
+      ["assistant", "помічник"], ["assume", "припускати"], ["astonishing", "приголомшливий"], ["atmosphere", "атмосфера"], ["attach", "прикріплювати"],
+      ["attack", "атака / напад"], ["attempt", "спроба"], ["attend", "відвідувати"], ["attention", "увага"], ["attitude", "ставлення"],
+      ["attract", "приваблювати"], ["attractive", "привабливий"], ["audience", "аудиторія / глядачі"], ["author", "автор"], ["authority", "влада / авторитет"],
+      ["autumn", "осінь"], ["available", "доступний"], ["average", "середній"], ["avoid", "уникати"], ["awake", "пробуджений"],
+      ["award", "нагорода"], ["aware", "обізнаний / свідомий"], ["awful", "жахливий"], ["background", "фон / походження"], ["backward", "назад"],
+      ["baggage", "багаж"], ["balance", "рівновага / баланс"], ["balcony", "балкон"], ["banana", "банан"], ["bandage", "бинт / пов'язка"],
+      ["bargain", "вигідна покупка / угода"], ["barrier", "бар'єр / перешкода"], ["basement", "підвал"], ["basic", "базовий / основний"], ["basket", "кошик"],
+      ["bathroom", "ванна кімната"], ["battery", "батарея / акумулятор"], ["battle", "битва"], ["beach", "пляж"], ["beauty", "краса"],
+      ["beautiful", "гарний / вродливий"], ["because", "тому що"], ["become", "ставати"], ["bedroom", "спальня"], ["before", "раніше / перед"],
+      ["begin", "починати"], ["beginning", "початок"], ["behave", "поводитися"], ["behavior", "поведінка"], ["behind", "позаду"],
+      ["belief", "віра / переконання"], ["believe", "вірити"], ["belong", "належати"], ["below", "нижче / під"], ["beneath", "під / нижче"],
+      ["benefit", "користь / перевага"], ["beside", "поруч з"], ["besides", "крім того"], ["between", "між"], ["beyond", "за межами"],
+      ["bicycle", "велосипед"], ["billion", "мільярд"], ["birthday", "день народження"], ["biscuit", "печиво"], ["bitter", "гіркий"],
+      ["blame", "звинувачувати"], ["blanket", "ковдра"], ["blind", "сліпий"], ["blood", "кров"], ["blossom", "цвітіння"],
+      ["board", "дошка / рада"], ["boil", "кип'ятити / варити"], ["bold", "сміливий"], ["bon appetit", "смачного"], ["border", "кордон / межа"],
+      ["borrow", "позичати (брати)"], ["bottle", "пляшка"], ["bottom", "дно / низ"], ["boundary", "межа / кордон"], ["brain", "мозок"],
+      ["branch", "гілка / філія"], ["brave", "хоробрий"], ["bread", "хліб"], ["breakfast", "сніданок"], ["breath", "подих"],
+      ["breathe", "дихати"], ["bridge", "міст"], ["brief", "короткий"], ["bright", "яскравий"], ["brilliant", "блискучий / геніальний"],
+      ["bring", "приносити"], ["broad", "широкий"], ["broadcast", "трансляція"], ["brother", "брат"], ["bucket", "відро"],
+      ["budget", "бюджет"], ["build", "будувати"], ["building", "будівля"], ["burden", "тягар"], ["business", "бізнес / справа"],
+      ["butter", "вершкове масло"], ["button", "ґудзик / кнопка"], ["cabbage", "капуста"], ["calendar", "календар"], ["calm", "спокійний"],
+      ["camera", "фотоапарат / камера"], ["campaign", "кампанія"], ["cancel", "скасовувати"], ["candle", "свічка"], ["capable", "здатний"],
+      ["capacity", "місткість / потужність"], ["capital", "столиця / капітал"], ["captain", "капітан"], ["capture", "захоплювати"], ["careful", "обережний"],
+      ["careless", "необережний"], ["carpet", "килим"], ["carriage", "вагон / карета"], ["carrot", "морква"], ["carry", "нести"],
+      ["cartoon", "мультфільм"], ["castle", "замок"], ["casual", "повсякденний"], ["catch", "ловити"], ["category", "категорія"],
+      ["cause", "причина / спричиняти"], ["cautious", "обережний"], ["ceiling", "стеля"], ["celebrate", "святкувати"], ["celebration", "святкування"],
+      ["century", "століття"], ["ceremony", "церемонія"], ["certain", "певний / впевнений"], ["certainly", "безумовно"], ["certificate", "сертифікат"],
+      ["chain", "ланцюг"], ["chair", "стілець"], ["challenge", "виклик / завдання"], ["champion", "чемпіон"], ["chance", "шанс / нагода"],
+      ["change", "зміна / змінювати"], ["channel", "канал"], ["chapter", "розділ книги"], ["character", "характер / персонаж"], ["charge", "плата / заряджати"],
+      ["charity", "благодійність"], ["charming", "чарівний"], ["cheap", "дешевий"], ["cheat", "обманювати / списувати"], ["check", "перевіряти / чек"],
+      ["cheek", "щока"], ["cheerful", "життєрадісний"], ["cheese", "сир"], ["chemical", "хімічний"], ["chest", "грудна клітка / скриня"],
+      ["chicken", "курка"], ["chief", "головний / керівник"], ["childhood", "дитинство"], ["chimney", "димохід"], ["choice", "вибір"],
+      ["choose", "обирати"], ["church", "церква"], ["cinema", "кінотеатр"], ["circle", "коло"], ["circumstance", "обставина"],
+      ["citizen", "громадянин"], ["city", "місто"], ["claim", "вимога / заявляти"], ["clarify", "уточнювати"], ["classical", "класичний"],
+      ["clean", "чистий / прибирати"], ["clear", "чіткий / зрозумілий"], ["clearly", "чітко / ясно"], ["clever", "розумний / кмітливий"], ["client", "клієнт"],
+      ["climate", "клімат"], ["climb", "підійматися / лізти"], ["clock", "годинник"], ["close", "закривати / близький"], ["clothes", "одяг"],
+      ["cloud", "хмара"], ["cloudy", "хмарний"], ["coach", "тренер / автобус"], ["coast", "узбережжя"], ["coffee", "кава"],
+      ["coin", "монета"], ["collect", "збирати"], ["collection", "колекція"], ["college", "коледж"], ["colorful", "барвистий"],
+      ["column", "колонка / стовпець"], ["combine", "поєднувати"], ["comfort", "комфорт / втіха"], ["comfortable", "зручний"], ["command", "наказ / команда"],
+      ["comment", "коментар"], ["commercial", "комерційний / реклама"], ["commit", "здійснювати / присвячувати"], ["committee", "комітет"], ["common", "спільний / звичайний"],
+      ["communicate", "спілкуватися"], ["communication", "спілкування / зв'язок"], ["community", "спільнота / громада"], ["company", "компанія"], ["compare", "порівнювати"],
+      ["comparison", "порівняння"], ["compete", "змагатися"], ["competition", "змагання / конкуренція"], ["complain", "скаржитися"], ["complaint", "скарга"],
+      ["complete", "повний / завершувати"], ["completely", "повністю"], ["complex", "складний / комплекс"], ["complicated", "ускладнений"], ["component", "складова частина"],
+      ["compose", "складати / писати музику"], ["computer", "комп'ютер"], ["concentrate", "зосереджуватися"], ["concept", "поняття / концепція"], ["concern", "турбота / занепокоєння"],
+      ["concert", "концерт"], ["conclude", "робити висновок"], ["conclusion", "висновок"], ["condition", "умова / стан"], ["conduct", "проводити / поведінка"],
+      ["conference", "конференція"], ["confidence", "впевненість"], ["confident", "впевнений"], ["confirm", "підтверджувати"], ["conflict", "конфлікт"],
+      ["confuse", "плутати / бентежити"], ["congratulations", "вітаю / поздоровлення"], ["connect", "з'єднувати"], ["connection", "зв'язок / з'єднання"], ["conscious", "свідомий"],
+      ["consequence", "наслідок"], ["consider", "розглядати / вважати"], ["considerable", "значний"], ["consist", "складатися"], ["constant", "постійний"],
+      ["construct", "будувати / споруджувати"], ["consume", "споживати"], ["consumer", "споживач"], ["contact", "контакт"], ["contain", "містити"],
+      ["contemporary", "сучасний"], ["content", "зміст / задоволений"], ["contest", "конкурс / змагання"], ["context", "контекст"], ["continent", "континент"],
+      ["continue", "продовжувати"], ["continuous", "безперервний"], ["contract", "контракт / договір"], ["contrast", "контраст"], ["contribute", "робити внесок"],
+      ["control", "контроль / керувати"], ["convenient", "зручний / підходящий"], ["conversation", "розмова"], ["convince", "переконувати"], ["cookie", "печиво"],
+      ["cooperation", "співпраця"], ["corner", "кут"], ["correct", "правильний / виправляти"], ["corridor", "коридор"], ["cost", "вартість / коштувати"],
+      ["cottage", "котедж / заміський будинок"], ["cotton", "бавовна"], ["cough", "кашель"], ["council", "рада"], ["count", "рахувати"],
+      ["country", "країна"], ["countryside", "сільська місцевість"], ["courage", "сміливість / мужність"], ["course", "курс / страва"], ["court", "суд / корт"],
+      ["cousin", "двоюрідний брат або сестра"], ["cover", "покривати / обкладинка"], ["create", "створювати"], ["creation", "творіння / створення"], ["creative", "творчий"],
+      ["creature", "істота"], ["credit", "кредит / довіра"], ["crime", "злочин"], ["criminal", "злочинець"], ["crisis", "криза"],
+      ["criticism", "критика"], ["crop", "врожай"], ["crowd", "натовп"], ["crowded", "переповнений людьми"], ["crucial", "вирішальний"],
+      ["cruel", "жорстокий"], ["culture", "культура"], ["cupboard", "шафа для посуду"], ["curious", "цікавий / допитливий"], ["currency", "валюта"],
+      ["current", "поточний / течія"], ["curtain", "штора / завіса"], ["custom", "звичай"], ["customer", "клієнт / покупець"], ["customs", "митниця"],
+      ["damage", "пошкодження / збиток"], ["danger", "небезпека"], ["dangerous", "небезпечний"], ["darkness", "темрява"], ["daughter", "дочка"],
+      ["daylight", "денне світло"], ["deadline", "кінцевий термін"], ["decision", "рішення"], ["declare", "оголошувати"], ["decorate", "прикрашати"],
+      ["decrease", "зменшувати"], ["deep", "глибокий"], ["defeat", "поразка / перемагати"], ["defense", "захист / оборона"], ["define", "визначати"],
+      ["definitely", "безумовно / точно"], ["degree", "ступінь / градус"], ["delay", "затримка"], ["deliberate", "навмисний"], ["delicate", "ніжний / крихкий"],
+      ["delicious", "смачний"], ["deliver", "доставляти"], ["delivery", "доставка"], ["demand", "вимога / попит"], ["democracy", "демократія"],
+      ["demonstrate", "демонструвати"], ["dentist", "стоматолог"], ["department", "відділ / факультет"], ["departure", "відправлення / виїзд"], ["depend", "залежати"],
+      ["deposit", "депозит / завдаток"], ["depression", "депресія / спад"], ["depth", "глибина"], ["describe", "описувати"], ["description", "опис"],
+      ["desert", "пустеля"], ["deserve", "заслуговувати"], ["design", "дизайн / проєкт"], ["desire", "бажання"], ["despite", "незважаючи на"],
+      ["destination", "місце призначення"], ["destroy", "руйнувати"], ["detail", "деталь"], ["determine", "визначати"], ["develop", "розвивати"],
+      ["development", "розвиток"], ["device", "пристрій"], ["dialogue", "діалог"], ["dictionary", "словник"], ["difference", "різниця"],
+      ["different", "різний"], ["difficult", "складний / важкий"], ["difficulty", "трудність"], ["dinner", "вечеря / обід"], ["direction", "напрямок"],
+      ["director", "директор / режисер"], ["disadvantage", "недолік"], ["disappear", "зникати"], ["disappoint", "розчаровувати"], ["disaster", "лихо / катастрофа"],
+      ["discount", "знижка"], ["discover", "відкривати / дізнаватися"], ["discovery", "відкриття"], ["discuss", "обговорювати"], ["discussion", "обговорення"],
+      ["disease", "хвороба"], ["disgusting", "огидний"], ["dish", "страва / тарілка"], ["dismiss", "звільняти / відхиляти"], ["display", "відображати / екран"],
+      ["distance", "відстань"], ["distant", "далекий"], ["distinguish", "розрізняти"], ["distribute", "розподіляти"], ["district", "район / округ"],
+      ["disturb", "турбувати / заважати"], ["divide", "ділити"], ["division", "поділ / відділ"], ["divorce", "розлучення"], ["document", "документ"],
+      ["domestic", "домашній / внутрішній"], ["double", "подвійний"], ["doubt", "сумнів"], ["downstairs", "внизу (по сходах)"], ["dozen", "дюжина"],
+      ["dramatic", "драматичний"], ["drawer", "висувна шухляда"], ["drawing", "малюнок"], ["dream", "мрія / сон"], ["dressing", "заправка / перев'язка"],
+      ["drought", "посуха"], ["during", "протягом"], ["dust", "пил"], ["duty", "обов'язок / мито"], ["eager", "нетерплячий / палкий"],
+      ["early", "ранній / рано"], ["earn", "заробляти"], ["earnings", "заробіток"], ["earth", "земля"], ["earthquake", "землетрус"],
+      ["easily", "легко"], ["eastern", "східний"], ["economy", "економіка"], ["edge", "край"], ["edition", "видання"],
+      ["editor", "редактор"], ["educate", "навчати / виховувати"], ["education", "освіта"], ["effect", "ефект / вплив"], ["effective", "ефективний"],
+      ["efficient", "продуктивний / раціональний"], ["effort", "зусилля"], ["elderly", "літній"], ["election", "вибори"], ["electric", "електричний"],
+      ["electricity", "електрика"], ["element", "елемент"], ["elephant", "слон"], ["elevator", "ліфт"], ["elsewhere", "в іншому місці"],
+      ["embarrassed", "збентежений"], ["emergency", "надзвичайна ситуація"], ["emotion", "емоція"], ["emotional", "емоційний"], ["emphasis", "наголос / акцент"],
+      ["employ", "наймати на роботу"], ["employee", "працівник"], ["employer", "роботодавець"], ["employment", "зайнятість / робота"], ["empty", "порожній"],
+      ["enable", "давати змогу"], ["encounter", "зіткнутися / зустріч"], ["encourage", "заохочувати"], ["endless", "нескінченний"], ["enemy", "ворог"],
+      ["energy", "енергія"], ["engage", "залучати"], ["engine", "двигун"], ["engineer", "інженер"], ["enjoy", "насолоджуватися"],
+      ["enjoyable", "приємний"], ["enormous", "величезний"], ["enough", "достатньо"], ["ensure", "гарантувати / забезпечувати"], ["enter", "входити"],
+      ["enterprise", "підприємство"], ["entertainment", "розваги"], ["enthusiasm", "ентузіазм"], ["entire", "цілий / весь"], ["entrance", "вхід"],
+      ["envelope", "конверт"], ["environment", "довкілля / середовище"], ["equal", "рівний"], ["equipment", "обладнання"], ["error", "помилка"],
+      ["escape", "втеча / тікати"], ["especially", "особливо"], ["essential", "істотний / необхідний"], ["establish", "засновувати"], ["estimate", "оцінювати / кошторис"],
+      ["evening", "вечір"], ["event", "подія"], ["eventually", "зрештою"], ["everybody", "кожен / усі"], ["everyday", "повсякденний"],
+      ["everyone", "усі / кожен"], ["everything", "все"], ["everywhere", "всюди"], ["evidence", "доказ"], ["evil", "зло / злий"],
+      ["exact", "точний"], ["exactly", "точно"], ["examination", "іспит / огляд"], ["examine", "оглядати / досліджувати"], ["example", "приклад"],
+      ["excellent", "відмінний"], ["except", "окрім"], ["exception", "виняток"], ["exchange", "обмін"], ["excited", "схвильований / радісний"],
+      ["excitement", "хвилювання / захват"], ["exciting", "захопливий"], ["excuse me", "перепрошую"], ["executive", "виконавчий / керівник"], ["exercise", "вправа / тренування"],
+      ["exhibition", "виставка"], ["exist", "існувати"], ["existence", "існування"], ["expand", "розширювати"], ["expect", "очікувати"],
+      ["expectation", "очікування"], ["expense", "витрата"], ["expensive", "дорогий"], ["experience", "досвід"], ["experiment", "експеримент"],
+      ["expert", "експерт / фахівець"], ["explain", "пояснювати"], ["explanation", "пояснення"], ["explore", "досліджувати"], ["explosion", "вибух"],
+      ["express", "висловлювати"], ["expression", "вираз"], ["extend", "продовжувати / розширювати"], ["extensive", "великий / широкий"], ["external", "зовнішній"],
+      ["extra", "додатковий"], ["extraordinary", "надзвичайний"], ["extreme", "крайній / екстремальний"], ["eyebrow", "брова"], ["facility", "об'єкт / зручність"],
+      ["factor", "фактор / чинник"], ["factory", "фабрика / завод"], ["failure", "невдача"], ["faint", "слабкий / знепритомніти"], ["fairly", "досить / справедливо"],
+      ["faith", "віра / довіра"], ["familiar", "знайомий"], ["family", "сім'я / родина"], ["famous", "відомий"], ["fantastic", "фантастичний"],
+      ["farmer", "фермер"], ["fashion", "мода"], ["fasten", "пристібати / застібати"], ["fault", "провина / несправність"], ["favor", "послуга / прихильність"],
+      ["favorite", "улюблений"], ["feature", "особливість / риса"], ["february", "лютий"], ["federal", "федеральний"], ["feeling", "почуття"],
+      ["fellow", "товариш / хлопець"], ["female", "жіночий"], ["fence", "паркан"], ["festival", "фестиваль / свято"], ["fiction", "художня література / вигадка"],
+      ["field", "поле / галузь"], ["fierce", "лютий / запеклий"], ["figure", "фігура / цифра"], ["finally", "нарешті"], ["finance", "фінанси"],
+      ["financial", "фінансовий"], ["finger", "палець"], ["fireplace", "камін"], ["firmly", "твердо / міцно"], ["fisherman", "рибалка"],
+      ["fitness", "фізична форма"], ["flight", "політ / рейс"], ["flood", "повінь"], ["flour", "борошно"], ["flower", "квітка"],
+      ["fluent", "вільний (про мову)"], ["focus", "фокус / зосереджуватися"], ["follow", "слідувати"], ["following", "наступний"], ["fond", "люблячий"],
+      ["foolish", "дурний / нерозумний"], ["football", "футбол"], ["forbid", "забороняти"], ["forecast", "прогноз"], ["forehead", "лоб"],
+      ["foreign", "іноземний"], ["foreigner", "іноземець"], ["forest", "ліс"], ["forever", "назавжди"], ["forget", "забувати"],
+      ["forgive", "пробачати"], ["formal", "офіційний / формальний"], ["former", "колишній"], ["fortnight", "два тижні"], ["fortunate", "вдалий / щасливий"],
+      ["fortune", "удача / статок"], ["forward", "вперед"], ["foundation", "фундамент / основа"], ["fountain", "фонтан"], ["freedom", "свобода"],
+      ["freeze", "замерзати"], ["frequent", "частий"], ["fresh", "свіжий"], ["fridge", "холодильник"], ["friend", "друг"],
+      ["friendly", "дружній"], ["friendship", "дружба"], ["frighten", "лякати"], ["frontier", "кордон / рубіж"], ["frozen", "заморожений"],
+      ["fruit", "фрукт"], ["frustrate", "розчаровувати / зривати"], ["fuel", "паливо"], ["fulfill", "виконувати / здійснювати"], ["function", "функція"],
+      ["fundamental", "фундаментальний"], ["funeral", "похорон"], ["funny", "смішний / кумедний"], ["furniture", "меблі"], ["further", "далі / подальший"],
+      ["future", "майбутнє"], ["gallery", "галерея"], ["garage", "гараж"], ["garbage", "сміття"], ["garden", "сад"],
+      ["garlic", "часник"], ["gather", "збирати / збиратися"], ["general", "загальний"], ["generally", "зазвичай / загалом"], ["generate", "генерувати / виробляти"],
+      ["generation", "покоління"], ["generous", "щедрий"], ["gentle", "ніжний / лагідний"], ["gentleman", "джентльмен"], ["genuine", "справжній / щирий"],
+      ["geography", "географія"], ["gesture", "жест"], ["giant", "велетень / величезний"], ["glance", "швидкий погляд"], ["global", "глобальний / світовий"],
+      ["glory", "слава"], ["glove", "рукавичка"], ["good luck", "хай щастить"], ["good morning", "доброго ранку"], ["goodness", "доброта"],
+      ["goods", "товари"], ["government", "уряд"], ["governor", "губернатор"], ["gradual", "поступовий"], ["graduate", "випускник"],
+      ["grain", "зерно"], ["grammar", "граматика"], ["grandchild", "онук або онука"], ["grandfather", "дідусь"], ["grandmother", "бабуся"],
+      ["grateful", "вдячний"], ["gratitude", "вдячність"], ["gravity", "гравітація / серйозність"], ["greatly", "значно / дуже"], ["greedy", "жадібний"],
+      ["greeting", "вітання"], ["grocery", "продуктовий магазин"], ["ground", "земля / ґрунт"], ["growth", "зростання"], ["guarantee", "гарантія"],
+      ["guard", "охоронець / охороняти"], ["guess", "вгадувати"], ["guest", "гість"], ["guidance", "керівництво / настанова"], ["guide", "гід / путівник"],
+      ["guilty", "винний"], ["habit", "звичка"], ["haircut", "стрижка"], ["hammer", "молоток"], ["handkerchief", "носова хустинка"],
+      ["handle", "ручка / впоратися"], ["handsome", "вродливий"], ["handwriting", "почерк"], ["happen", "траплятися"], ["happiness", "щастя"],
+      ["happy birthday", "з днем народження"], ["harbor", "гавань / порт"], ["hardly", "ледве / навряд чи"], ["harmful", "шкідливий"], ["harvest", "врожай"],
+      ["headache", "головний біль"], ["headline", "заголовок"], ["health", "здоров'я"], ["healthy", "здоровий"], ["heart", "серце"],
+      ["heating", "опалення"], ["heaven", "небеса / рай"], ["heavy", "важкий"], ["height", "висота / зріст"], ["helicopter", "гелікоптер"],
+      ["helpful", "корисний / чуйний"], ["hesitate", "вагатися"], ["highway", "шосе / магістраль"], ["historic", "історичний"], ["history", "історія"],
+      ["holiday", "свято / відпустка"], ["honest", "чесний"], ["honesty", "чесність"], ["honey", "мед"], ["honor", "честь"],
+      ["hopeful", "сповнений надії"], ["horizon", "горизонт"], ["horrible", "жахливий"], ["hospital", "лікарня"], ["household", "домогосподарство"],
+      ["however", "однак / проте"], ["humanity", "людство / людяність"], ["humble", "скромний"], ["humor", "гумор"], ["hungry", "голодний"],
+      ["hurricane", "ураган"], ["hurry", "поспішати"], ["husband", "чоловік"], ["identity", "особистість / ідентичність"], ["ignore", "ігнорувати"],
+      ["illness", "хвороба"], ["illustrate", "ілюструвати"], ["image", "зображення / образ"], ["imagination", "уява"], ["imagine", "уявляти"],
+      ["immediate", "негайний"], ["immediately", "негайно"], ["impact", "вплив / удар"], ["impatient", "нетерплячий"], ["importance", "важливість"],
+      ["important", "важливий"], ["impossible", "неможливий"], ["impress", "вражати"], ["impression", "враження"], ["impressive", "вражаючий"],
+      ["improve", "покращувати"], ["improvement", "покращення"], ["incident", "випадок / інцидент"], ["include", "включати"], ["income", "дохід"],
+      ["increase", "збільшувати"], ["incredible", "неймовірний"], ["indeed", "справді / дійсно"], ["independence", "незалежність"], ["independent", "незалежний"],
+      ["indicate", "вказувати"], ["individual", "особистий / індивід"], ["indoor", "кімнатний / внутрішній"], ["industry", "промисловість"], ["inevitable", "неминучий"],
+      ["influence", "вплив"], ["inform", "інформувати"], ["information", "інформація"], ["ingredient", "інгредієнт"], ["inhabitant", "мешканець"],
+      ["initial", "початковий"], ["injury", "травма / поранення"], ["innocent", "невинний"], ["insect", "комаха"], ["inside", "всередині"],
+      ["insist", "наполягати"], ["inspect", "оглядати / перевіряти"], ["inspire", "надихати"], ["instance", "приклад / випадок"], ["instant", "миттєвий"],
+      ["instead", "замість"], ["institute", "інститут"], ["institution", "установа"], ["instruction", "інструкція"], ["instrument", "інструмент"],
+      ["insurance", "страхування"], ["intelligence", "інтелект / розум"], ["intelligent", "розумний"], ["intend", "мати намір"], ["intention", "намір"],
+      ["interest", "інтерес / зацікавлення"], ["interested", "зацікавлений"], ["interesting", "цікавий"], ["internal", "внутрішній"], ["international", "міжнародний"],
+      ["interpret", "тлумачити / перекладати"], ["interrupt", "перебивати"], ["interval", "перерва / інтервал"], ["interview", "співбесіда / інтерв'ю"], ["introduce", "представляти / знайомити"],
+      ["introduction", "вступ / знайомство"], ["invent", "винаходити"], ["invention", "винахід"], ["invest", "інвестувати"], ["investigate", "розслідувати"],
+      ["investment", "інвестиція"], ["invitation", "запрошення"], ["invite", "запрошувати"], ["involve", "залучати"], ["island", "острів"],
+      ["issue", "питання / проблема"], ["jacket", "куртка / піджак"], ["jealous", "ревнивий / заздрісний"], ["jewelry", "ювелірні вироби"], ["journalist", "журналіст"],
+      ["journey", "подорож"], ["judgment", "судження / вирок"], ["justice", "справедливість / правосуддя"], ["kettle", "чайник"], ["keyboard", "клавіатура"],
+      ["kindness", "доброта"], ["kingdom", "королівство"], ["kitchen", "кухня"], ["knowledge", "знання"], ["laboratory", "лабораторія"],
+      ["landscape", "пейзаж / ландшафт"], ["language", "мова"], ["laughter", "сміх"], ["laundry", "прання / білизна"], ["lawyer", "юрист / адвокат"],
+      ["leader", "лідер"], ["leadership", "лідерство"], ["leather", "шкіра (матеріал)"], ["lecture", "лекція"], ["leisure", "дозвілля"],
+      ["lemonade", "лимонад"], ["length", "довжина"], ["lesson", "урок"], ["letter", "лист / літера"], ["lettuce", "салат-латук"],
+      ["level", "рівень"], ["liberty", "свобода"], ["library", "бібліотека"], ["license", "ліцензія / посвідчення"], ["lightning", "блискавка"],
+      ["literature", "література"], ["living room", "вітальня"], ["location", "місцезнаходження"], ["lonely", "самотній"], ["luggage", "багаж"],
+      ["machine", "машина / механізм"], ["magazine", "журнал"], ["maintain", "підтримувати"], ["majority", "більшість"], ["management", "управління"],
+      ["manager", "менеджер / керівник"], ["manner", "манера / спосіб"], ["manufacture", "виробляти"], ["market", "ринок"], ["marriage", "шлюб"],
+      ["marvelous", "чудовий / дивовижний"], ["material", "матеріал"], ["matter", "справа / значення"], ["meadow", "луг"], ["meaning", "значення"],
+      ["measure", "вимірювати / міра"], ["measurement", "вимірювання"], ["medicine", "ліки / медицина"], ["meeting", "зустріч"], ["member", "учасник / член"],
+      ["memory", "пам'ять / спогад"], ["mention", "згадувати"], ["merchant", "купець / торговець"], ["message", "повідомлення"], ["midnight", "опівночі"],
+      ["mirror", "дзеркало"], ["mistake", "помилка"], ["mixture", "суміш"], ["modern", "сучасний"], ["moment", "мить / момент"],
+      ["morning", "ранок"], ["mountain", "гора"], ["movement", "рух"], ["mushroom", "гриб"], ["musician", "музикант"],
+      ["mystery", "таємниця / загадка"], ["narrow", "вузький"], ["nation", "нація / народ"], ["national", "національний"], ["nature", "природа"],
+      ["necessary", "необхідний"], ["necklace", "намисто"], ["neighbor", "сусід"], ["neighborhood", "сусідство / район"], ["nervous", "нервовий"],
+      ["network", "мережа"], ["newspaper", "газета"], ["nightmare", "кошмар"], ["nobody", "ніхто"], ["notebook", "блокнот / зошит"],
+      ["nothing", "нічого"], ["notice", "помічати / оголошення"], ["nowhere", "ніде"], ["objective", "мета / об'єктивний"], ["obligation", "зобов'язання"],
+      ["observation", "спостереження"], ["observe", "спостерігати"], ["obvious", "очевидний"], ["occasion", "нагода / подія"], ["occupation", "професія / заняття"],
+      ["ocean", "океан"], ["officer", "офіцер / службовець"], ["official", "офіційний"], ["onion", "цибуля"], ["operation", "операція"],
+      ["opinion", "думка / погляд"], ["opportunity", "можливість"], ["opposite", "навпроти / протилежний"], ["ordinary", "звичайний"], ["organization", "організація"],
+      ["original", "оригінальний / первісний"], ["outside", "зовні / на вулиці"], ["painting", "картина"], ["pancake", "млинець"], ["paragraph", "абзац"],
+      ["parcel", "посилка"], ["parent", "батько або мати"], ["particular", "особливий / конкретний"], ["passenger", "пасажир"], ["passion", "пристрасть / захоплення"],
+      ["passport", "паспорт"], ["patience", "терпіння"], ["patient", "терплячий / пацієнт"], ["pattern", "візерунок / шаблон"], ["pavement", "тротуар"],
+      ["peaceful", "мирний / спокійний"], ["peanut", "арахіс"], ["peculiar", "своєрідний / дивний"], ["pedestrian", "пішохід"], ["performance", "виступ / продуктивність"],
+      ["perhaps", "можливо"], ["permanent", "постійний"], ["permission", "дозвіл"], ["personal", "особистий"], ["personality", "особистість / характер"],
+      ["persuade", "переконувати"], ["photograph", "фотографія"], ["phrase", "фраза / вислів"], ["physical", "фізичний"], ["picture", "картина / зображення"],
+      ["pillow", "подушка"], ["pineapple", "ананас"], ["pleasure", "задоволення"], ["pocket", "кишеня"], ["poetry", "поезія"],
+      ["polite", "ввічливий"], ["pollution", "забруднення"], ["population", "населення"], ["possible", "можливий"], ["postcard", "листівка"],
+      ["practice", "практика"], ["praise", "хвалити / похвала"], ["precious", "дорогоцінний"], ["predict", "передбачати"], ["prefer", "надавати перевагу"],
+      ["prepare", "готувати"], ["present", "подарунок / теперішній"], ["preserve", "зберігати"], ["pressure", "тиск"], ["pretend", "вдавати / прикидатися"],
+      ["prevent", "запобігати"], ["previous", "попередній"], ["primary", "основний / початковий"], ["principle", "принцип"], ["private", "приватний"],
+      ["probably", "ймовірно"], ["problem", "проблема"], ["process", "процес"], ["produce", "виробляти"], ["product", "продукт"],
+      ["profession", "професія"], ["promise", "обіцянка / обіцяти"], ["pronounce", "вимовляти"], ["properly", "належним чином"], ["property", "власність / майно"],
+      ["protect", "захищати"], ["protection", "захист"], ["proud", "гордий"], ["provide", "забезпечувати / надавати"], ["public", "громадський / публічний"],
+      ["publish", "публікувати"], ["punctual", "пунктуальний"], ["punish", "карати"], ["purpose", "мета / призначення"], ["quality", "якість"],
+      ["quantity", "кількість"], ["quarter", "чверть"], ["question", "питання"], ["quickly", "швидко"], ["quiet", "тихий"],
+      ["rainbow", "веселка"], ["raspberry", "малина"], ["rather", "досить / радше"], ["realize", "усвідомлювати"], ["reason", "причина"],
+      ["reasonable", "розумний / помірний"], ["receipt", "чек / квитанція"], ["receive", "отримувати"], ["recently", "нещодавно"], ["reception", "приймальня / рецепція"],
+      ["recognize", "впізнавати"], ["recommend", "рекомендувати"], ["recover", "одужувати / відновлювати"], ["refrigerator", "холодильник"], ["refuse", "відмовлятися"],
+      ["region", "регіон / область"], ["regular", "регулярний / звичайний"], ["relationship", "стосунки"], ["relative", "родич / відносний"], ["relax", "розслаблятися"],
+      ["reliable", "надійний"], ["relief", "полегшення"], ["remember", "пам'ятати"], ["remind", "нагадувати"], ["remove", "видаляти / знімати"],
+      ["repair", "ремонтувати"], ["repeat", "повторювати"], ["replace", "замінювати"], ["reply", "відповідь / відповідати"], ["report", "звіт / повідомляти"],
+      ["represent", "представляти"], ["request", "прохання / запит"], ["require", "вимагати"], ["rescue", "рятувати / порятунок"], ["research", "дослідження"],
+      ["resource", "ресурс"], ["respect", "повага / поважати"], ["respond", "відповідати"], ["responsibility", "відповідальність"], ["responsible", "відповідальний"],
+      ["restaurant", "ресторан"], ["result", "результат"], ["return", "повертатися"], ["review", "огляд / відгук"], ["reward", "винагорода"],
+      ["rhythm", "ритм"], ["ridiculous", "безглуздий / смішний"], ["rubbish", "сміття"], ["safety", "безпека"], ["salary", "зарплата"],
+      ["sandwich", "бутерброд"], ["satisfy", "задовольняти"], ["saucer", "блюдце"], ["schedule", "розклад / графік"], ["science", "наука"],
+      ["scientist", "вчений"], ["scissors", "ножиці"], ["season", "пора року / сезон"], ["secret", "таємниця"], ["secretary", "секретар"],
+      ["security", "безпека / охорона"], ["seldom", "рідко"], ["selfish", "егоїстичний"], ["sensible", "розсудливий"], ["sensitive", "чутливий"],
+      ["sentence", "речення / вирок"], ["separate", "окремий / розділяти"], ["serious", "серйозний"], ["service", "послуга / сервіс"], ["several", "декілька"],
+      ["shadow", "тінь"], ["shallow", "мілкий"], ["shelter", "притулок / укриття"], ["shoulder", "плече"], ["signature", "підпис"],
+      ["silence", "тиша"], ["similar", "схожий"], ["simple", "простий"], ["sincerely", "щиро"], ["situation", "ситуація"],
+      ["society", "суспільство"], ["solution", "рішення / розв'язання"], ["somebody", "хтось"], ["someone", "хтось"], ["something", "щось"],
+      ["sometimes", "іноді"], ["somewhere", "десь"], ["special", "особливий"], ["spectacular", "вражаючий"], ["stomach", "шлунок / живіт"],
+      ["stranger", "незнайомець"], ["strawberry", "полуниця"], ["strength", "сила / міць"], ["strict", "суворий"], ["student", "студент / учень"],
+      ["subject", "предмет / тема"], ["succeed", "досягати успіху"], ["success", "успіх"], ["successful", "успішний"], ["suddenly", "раптом"],
+      ["suffer", "страждати"], ["sufficient", "достатній"], ["suggest", "пропонувати"], ["suggestion", "пропозиція"], ["suitcase", "валіза"],
+      ["summer", "літо"], ["sunshine", "сонячне світло"], ["support", "підтримка"], ["suppose", "припускати"], ["surface", "поверхня"],
+      ["surprise", "сюрприз / здивування"], ["surround", "оточувати"], ["survive", "виживати"], ["suspect", "підозрювати"], ["swallow", "ковтати"],
+      ["sweater", "светр"], ["symbol", "символ"], ["sympathy", "співчуття"], ["system", "система"], ["tablecloth", "скатертина"],
+      ["take care", "бережи себе"], ["talent", "талант"], ["teacher", "вчитель"], ["technology", "технологія"], ["temperature", "температура"],
+      ["temporary", "тимчасовий"], ["terrible", "жахливий"], ["thank you", "дякую"], ["theater", "театр"], ["thirsty", "спраглий"],
+      ["thoughtful", "замислений / уважний"], ["thousand", "тисяча"], ["through", "крізь / через"], ["thunder", "грім"], ["together", "разом"],
+      ["tomorrow", "завтра"], ["tonight", "сьогодні ввечері"], ["tradition", "традиція"], ["traffic", "дорожній рух"], ["translate", "перекладати"],
+      ["travel", "подорожувати"], ["treasure", "скарб"], ["trouble", "неприємність / біда"], ["umbrella", "парасолька"], ["understand", "розуміти"],
+      ["university", "університет"], ["usually", "зазвичай"], ["vacation", "відпустка / канікули"], ["valuable", "цінний"], ["vegetable", "овоч"],
+      ["village", "село"], ["weather", "погода"], ["welcome", "ласкаво просимо"], ["whisper", "шепіт / шепотіти"], ["window", "вікно"],
+      ["winter", "зима"], ["wonderful", "чудовий"], ["yesterday", "вчора"]
+    ];
+
+    const BUILTIN_PL = [
+      ["adres", "адреса"], ["agencja", "агентство"], ["akcja", "дія / акція"], ["akt", "акт / документ"], ["aktor", "актор"],
+      ["aktualny", "актуальний / поточний"], ["albo", "або"], ["ale", "але"], ["alkohol", "алкоголь"], ["ambicja", "амбіція"],
+      ["ananas", "ананас"], ["angielski", "англійський"], ["anioł", "ангел"], ["apetyt", "апетит"], ["apteka", "аптека"],
+      ["arbuz", "кавун"], ["architekt", "архітектор"], ["armia", "армія"], ["artykuł", "стаття / товар"], ["artysta", "художник / митець"],
+      ["atmosfera", "атмосфера"], ["atak", "атака / напад"], ["autobus", "автобус"], ["autor", "автор"], ["awaria", "аварія / поломка"],
+      ["babcia", "бабуся"], ["badać", "досліджувати"], ["badanie", "дослідження"], ["bagaż", "багаж"], ["bajka", "казка"],
+      ["balkon", "балкон"], ["banan", "банан"], ["bank", "банк"], ["banknot", "банкнота"], ["bardzo", "дуже"],
+      ["bateria", "батарея"], ["bawić się", "гратися / розважатися"], ["baza", "база / основа"], ["beczka", "бочка"], ["bez", "без"],
+      ["bezpieczeństwo", "безпека"], ["bezpieczny", "безпечний"], ["bezpłatny", "безкоштовний"], ["biały", "білий"], ["biblioteka", "бібліотека"],
+      ["biedny", "бідний"], ["biegać", "бігати"], ["bilet", "квиток"], ["biurko", "письмовий стіл"], ["biuro", "офіс"],
+      ["bliski", "близький"], ["blisko", "близько"], ["bluzka", "блузка"], ["błąd", "помилка"], ["bogaty", "багатий"],
+      ["bok", "бік / сторона"], ["ból", "біль"], ["brać", "брати"], ["brak", "відсутність / нестача"], ["brama", "брама / ворота"],
+      ["brat", "брат"], ["brązowy", "коричневий"], ["broda", "борода / підборіддя"], ["brudny", "брудний"], ["brzeg", "берег / край"],
+      ["brzuch", "живіт"], ["budować", "будувати"], ["budynek", "будівля"], ["budzik", "будильник"], ["bułka", "булочка"],
+      ["burza", "гроза / буря"], ["butelka", "пляшка"], ["buty", "взуття"], ["być", "бути"], ["cały", "цілий / весь"],
+      ["cebula", "цибуля"], ["cegła", "цегла"], ["cel", "мета / ціль"], ["cena", "ціна"], ["cenny", "цінний"],
+      ["centrum", "центр"], ["charakter", "характер"], ["chcieć", "хотіти"], ["chęć", "бажання / охота"], ["chętny", "охочий"],
+      ["chleb", "хліб"], ["chłodny", "прохолодний"], ["chłopiec", "хлопчик"], ["chmura", "хмара"], ["chociaż", "хоча"],
+      ["chodnik", "тротуар"], ["chodzić", "ходити"], ["choroba", "хвороба"], ["chory", "хворий"], ["chować", "ховати"],
+      ["chronić", "захищати"], ["chwila", "мить / хвилина"], ["chyba", "мабуть / хіба"], ["ciało", "тіло"], ["ciasny", "тісний"],
+      ["ciasto", "тістечко / пиріг"], ["cichy", "тихий"], ["ciekawy", "цікавий"], ["ciemny", "темний"], ["cienki", "тонкий"],
+      ["ciepło", "тепло"], ["ciepły", "теплий"], ["cierpieć", "страждати"], ["cierpliwość", "терпіння"], ["cieszyć się", "радіти"],
+      ["ciężar", "тягар / вага"], ["ciężki", "важкий"], ["ciocia", "тітка"], ["cisza", "тиша"], ["córka", "дочка"],
+      ["cudowny", "чудовий / дивовижний"], ["cukier", "цукор"], ["cytryna", "лимон"], ["czajnik", "чайник"], ["czapka", "шапка"],
+      ["czarny", "чорний"], ["czas", "час"], ["czasami", "іноді"], ["czekać", "чекати"], ["czekolada", "шоколад"],
+      ["czerwiec", "червень"], ["czerwony", "червоний"], ["często", "часто"], ["część", "частина"], ["człowiek", "людина"],
+      ["czoło", "лоб"], ["czosnek", "часник"], ["czuć", "відчувати"], ["czwartek", "четвер"], ["czy", "чи"],
+      ["czysty", "чистий"], ["czytać", "читати"], ["dach", "дах"], ["daleki", "далекий"], ["daleko", "далеко"],
+      ["dawać", "давати"], ["dawny", "давній"], ["decyzja", "рішення"], ["deszcz", "дощ"], ["dlaczego", "чому"],
+      ["dlatego", "тому"], ["długi", "довгий"], ["długopis", "ручка"], ["dłoń", "долоня"], ["do widzenia", "до побачення"],
+      ["do zobaczenia", "до зустрічі"], ["doba", "доба"], ["dobranoc", "добраніч"], ["dobry wieczór", "добрий вечір"], ["dobrze", "добре"],
+      ["dodawać", "додавати"], ["dojrzały", "стиглий / зрілий"], ["dokładny", "точний / детальний"], ["dokument", "документ"], ["dół", "низ / яма"],
+      ["dom", "дім / будинок"], ["dopiero", "тільки що / щойно"], ["dorosły", "дорослий"], ["doskonały", "досконалий"], ["dostęp", "доступ"],
+      ["doświadczenie", "досвід"], ["dotykać", "торкатися"], ["dowód", "доказ / посвідчення"], ["droga", "дорога"], ["drogi", "дорогий"],
+      ["drukować", "друкувати"], ["drużyna", "команда"], ["drzewo", "дерево"], ["drzwi", "двері"], ["duch", "дух"],
+      ["duma", "гордість"], ["dumny", "гордий"], ["dużo", "багато"], ["duży", "великий"], ["dworzec", "вокзал"],
+      ["dym", "дим"], ["dyrektor", "директор"], ["dyskusja", "дискусія"], ["dywan", "килим"], ["dział", "відділ"],
+      ["działać", "діяти / працювати"], ["dziadek", "дідусь"], ["dziecko", "дитина"], ["dzielić", "ділити"], ["dzień dobry", "добрий день"],
+      ["dziękuję", "дякую"], ["dzisiaj", "сьогодні"], ["dziura", "дірка"], ["dziewczyna", "дівчина"], ["dziwny", "дивний"],
+      ["dzwon", "дзвін"], ["dzwonić", "дзвонити"], ["egzamin", "іспит"], ["ekran", "екран"], ["energia", "енергія"],
+      ["fabryka", "фабрика / завод"], ["fakt", "факт"], ["fala", "хвиля"], ["farba", "фарба"], ["filiżanka", "філіжанка / чашка"],
+      ["film", "фільм"], ["firma", "фірма / компанія"], ["fioletowy", "фіолетовий"], ["fotel", "крісло"], ["fragment", "фрагмент / уривок"],
+      ["fryzjer", "перукар"], ["garnek", "каструля"], ["gazeta", "газета"], ["gdzie", "де / куди"], ["głęboki", "глибокий"],
+      ["głodny", "голодний"], ["głos", "голос"], ["głośny", "гучний"], ["głowa", "голова"], ["główny", "головний"],
+      ["gniew", "гнів"], ["godzina", "година"], ["góra", "гора"], ["gorący", "гарячий"], ["gorzki", "гіркий"],
+      ["gość", "гість"], ["gotować", "готувати"], ["gotowy", "готовий"], ["gotówka", "готівка"], ["grać", "грати"],
+      ["granica", "кордон / межа"], ["gratulacje", "вітання"], ["gruby", "товстий"], ["grudzień", "грудень"], ["grupa", "група"],
+      ["gruszka", "груша"], ["gubić", "губити"], ["gwiazda", "зірка"], ["hałas", "шум / галас"], ["handel", "торгівля"],
+      ["hasło", "пароль / гасло"], ["herbata", "чай"], ["historia", "історія"], ["hotel", "готель"], ["humor", "гумор / настрій"],
+      ["igła", "голка"], ["ilość", "кількість"], ["impreza", "вечірка / захід"], ["informacja", "інформація"], ["inny", "інший"],
+      ["instrukcja", "інструкція"], ["interes", "справа / інтерес"], ["inżynier", "інженер"], ["iść", "йти"], ["jabłko", "яблуко"],
+      ["jajko", "яйце"], ["jakość", "якість"], ["jasny", "світлий / зрозумілий"], ["jechać", "їхати"], ["jednak", "однак / проте"],
+      ["jedzenie", "їжа"], ["jesień", "осінь"], ["jeść", "їсти"], ["jezioro", "озеро"], ["język", "мова / язик"],
+      ["jutro", "завтра"], ["kamień", "камінь"], ["kanapa", "диван"], ["kanapka", "бутерброд"], ["kapelusz", "капелюх"],
+      ["kapusta", "капуста"], ["kara", "покарання / штраф"], ["karta", "картка"], ["kawa", "кава"], ["kawałek", "шматок"],
+      ["kawiarnia", "кав'ярня"], ["każdy", "кожен"], ["kiedy", "коли"], ["kieliszek", "келих"], ["kierowca", "водій"],
+      ["kierunek", "напрямок"], ["kieszeń", "кишеня"], ["kino", "кінотеатр"], ["klasa", "клас"], ["klatka", "клітка / під'їзд"],
+      ["klient", "клієнт"], ["klucz", "ключ"], ["kobieta", "жінка"], ["kochać", "кохати"], ["kolacja", "вечеря"],
+      ["kolano", "коліно"], ["kolega", "колега / товариш"], ["kolej", "залізниця / черга"], ["kolejny", "наступний / черговий"], ["kolor", "колір"],
+      ["koło", "колесо / коло"], ["komputer", "комп'ютер"], ["koncert", "концерт"], ["koniec", "кінець"], ["konkurs", "конкурс"],
+      ["korytarz", "коридор"], ["korzystać", "користуватися"], ["koszula", "сорочка"], ["koszyk", "кошик"], ["kościół", "церква / костел"],
+      ["kość", "кістка"], ["kot", "кіт"], ["kraj", "країна"], ["krawat", "краватка"], ["kredyt", "кредит"],
+      ["krew", "кров"], ["krok", "крок"], ["krótki", "короткий"], ["krzesło", "стілець"], ["krzyczeć", "кричати"],
+      ["książka", "книга"], ["księżyc", "місяць"], ["kształt", "форма / обрис"], ["kubek", "кухоль / чашка"], ["kucharz", "кухар"],
+      ["kuchnia", "кухня"], ["kupować", "купувати"], ["kurtka", "куртка"], ["kuzyn", "двоюрідний брат"], ["kwiat", "квітка"],
+      ["kwiecień", "квітень"], ["lampa", "лампа"], ["las", "ліс"], ["latać", "літати"], ["lato", "літо"],
+      ["ławka", "лавка"], ["łazienka", "ванна кімната"], ["lek", "ліки"], ["lekarz", "лікар"], ["lekcja", "урок"],
+      ["lekki", "легкий"], ["leniwy", "лінивий"], ["lepiej", "краще"], ["liczyć", "рахувати"], ["linia", "лінія"],
+      ["lipiec", "липень"], ["list", "лист"], ["liść", "листок"], ["listopad", "листопад"], ["lodówka", "холодильник"],
+      ["lot", "політ"], ["lotnisko", "аеропорт"], ["łóżko", "ліжко"], ["lubić", "любити"], ["lustro", "дзеркало"],
+      ["luty", "лютий"], ["łyżka", "ложка"], ["malować", "малювати / фарбувати"], ["mały", "маленький"], ["mama", "мама"],
+      ["mapa", "карта"], ["marchew", "морква"], ["martwić się", "хвилюватися"], ["marzec", "березень"], ["marzenie", "мрія"],
+      ["masło", "масло"], ["maszyna", "машина / механізм"], ["materiał", "матеріал"], ["mąż", "чоловік"], ["mądry", "розумний / мудрий"],
+      ["meble", "меблі"], ["mężczyzna", "чоловік"], ["mgła", "туман"], ["miasto", "місто"], ["mieć", "мати"],
+      ["miejsce", "місце"], ["miękki", "м'який"], ["mięso", "м'ясо"], ["miesiąc", "місяць"], ["mieszkać", "жити / мешкати"],
+      ["mieszkanie", "квартира"], ["miłość", "любов / кохання"], ["miły", "приємний / милий"], ["minuta", "хвилина"], ["mleko", "молоко"],
+      ["młody", "молодий"], ["młotek", "молоток"], ["mocny", "міцний / сильний"], ["mokry", "мокрий"], ["morze", "море"],
+      ["most", "міст"], ["może", "можливо"], ["możliwość", "можливість"], ["mówić", "говорити"], ["mróz", "мороз"],
+      ["muzeum", "музей"], ["muzyka", "музика"], ["myć", "мити"], ["mydło", "мило"], ["myśl", "думка"],
+      ["myśleć", "думати"], ["na zdrowie", "на здоров'я"], ["naczynia", "посуд"], ["nadzieja", "надія"], ["nagroda", "нагорода"],
+      ["nagle", "раптом"], ["napój", "напій"], ["naprawiać", "ремонтувати"], ["naród", "народ"], ["narzędzie", "інструмент"],
+      ["następny", "наступний"], ["natura", "природа"], ["nauczyciel", "вчитель"], ["nauka", "навчання / наука"], ["nawet", "навіть"],
+      ["nazwisko", "прізвище"], ["nie ma za co", "нема за що"], ["niebezpieczny", "небезпечний"], ["niebieski", "синій"], ["niebo", "небо"],
+      ["niedziela", "неділя"], ["nigdy", "ніколи"], ["niski", "низький"], ["nitka", "нитка"], ["noc", "ніч"],
+      ["noga", "нога"], ["nos", "ніс"], ["nosić", "носити"], ["nowy", "новий"], ["nóż", "ніж"],
+      ["nożyczki", "ножиці"], ["nudny", "нудний"], ["numer", "номер"], ["obiad", "обід"], ["obok", "поруч"],
+      ["obowiązek", "обов'язок"], ["obraz", "картина"], ["obrona", "захист / оборона"], ["ocena", "оцінка"], ["ochrona", "охорона"],
+      ["oczekiwać", "очікувати"], ["oczywiście", "звісно"], ["oddech", "подих"], ["oddział", "відділення"], ["odkryć", "відкрити / виявити"],
+      ["odległość", "відстань"], ["odpoczynek", "відпочинок"], ["odpowiedź", "відповідь"], ["odwaga", "сміливість"], ["ogień", "вогонь"],
+      ["ogłoszenie", "оголошення"], ["ogórek", "огірок"], ["ogród", "сад"], ["ojciec", "батько"], ["ojczyzna", "батьківщина"],
+      ["okazja", "нагода / вигідна пропозиція"], ["okno", "вікно"], ["oko", "око"], ["okulary", "окуляри"], ["olej", "олія"],
+      ["ołówek", "олівець"], ["opowiadać", "розповідати"], ["opowieść", "оповідання / історія"], ["osoba", "особа / людина"], ["ostatni", "останній"],
+      ["ostry", "гострий"], ["otwarty", "відкритий"], ["otworzyć", "відкрити"], ["owoc", "фрукт"], ["ozdoba", "прикраса"],
+      ["paczka", "посилка / пачка"], ["padać", "падати / йти (про дощ)"], ["palec", "палець"], ["palić", "палити / горіти"], ["pamiątka", "сувенір / пам'ятка"],
+      ["pamięć", "пам'ять"], ["pamiętać", "пам'ятати"], ["państwo", "держава / панове"], ["papier", "папір"], ["papieros", "сигарета"],
+      ["para", "пара"], ["paragon", "чек"], ["parasol", "парасолька"], ["park", "парк"], ["pasek", "ремінь / пояс"],
+      ["pasażer", "пасажир"], ["paszport", "паспорт"], ["patrzeć", "дивитися"], ["październik", "жовтень"], ["pełny", "повний"],
+      ["pensja", "зарплата"], ["pewny", "впевнений / певний"], ["piasek", "пісок"], ["piątek", "п'ятниця"], ["pić", "пити"],
+      ["piec", "піч / пекти"], ["pielęgniarka", "медсестра"], ["pieniądze", "гроші"], ["pieprz", "перець"], ["pierścionek", "перстень / каблучка"],
+      ["pierwszy", "перший"], ["pies", "собака"], ["pieśń", "пісня"], ["piękny", "гарний / прекрасний"], ["piętro", "поверх"],
+      ["piłka", "м'яч"], ["piosenka", "пісня"], ["pisać", "писати"], ["pismo", "письмо / документ"], ["piwo", "пиво"],
+      ["plac", "площа"], ["płacić", "платити"], ["płakać", "плакати"], ["plan", "план"], ["płaszcz", "пальто"],
+      ["plaża", "пляж"], ["plecak", "рюкзак"], ["plecy", "спина"], ["pływać", "плавати"], ["pociąg", "поїзд"],
+      ["początek", "початок"], ["poczta", "пошта"], ["podarek", "подарунок"], ["podłoga", "підлога"], ["podobny", "схожий"],
+      ["podpis", "підпис"], ["podróż", "подорож"], ["poduszka", "подушка"], ["pogoda", "погода"], ["pojazd", "транспортний засіб"],
+      ["pokój", "кімната / мир"], ["pole", "поле"], ["policjant", "поліцейський"], ["półka", "полиця"], ["południe", "південь / полудень"],
+      ["pomagać", "допомагати"], ["pomarańcza", "апельсин"], ["pomidor", "помідор"], ["pomoc", "допомога"], ["pomysł", "ідея"],
+      ["poniedziałek", "понеділок"], ["ponieważ", "тому що"], ["poprawiać", "виправляти"], ["porządek", "порядок"], ["pośredni", "посередній"],
+      ["potrzeba", "потреба"], ["potrzebować", "потребувати"], ["powietrze", "повітря"], ["powodzenia", "хай щастить"], ["powód", "причина"],
+      ["powtarzać", "повторювати"], ["poziom", "рівень"], ["później", "пізніше"], ["późno", "пізно"], ["pożyczać", "позичати"],
+      ["praca", "робота"], ["pracować", "працювати"], ["pracownik", "працівник"], ["pralka", "пральна машина"], ["prawda", "правда"],
+      ["prawdziwy", "справжній"], ["prawnik", "юрист"], ["prawo", "право / закон"], ["prawy", "правий"], ["prezent", "подарунок"],
+      ["problem", "проблема"], ["procent", "відсоток"], ["produkt", "продукт"], ["program", "програма"], ["projekt", "проєкт"],
+      ["promień", "промінь"], ["prosić", "просити"], ["prosty", "простий / прямий"], ["proszę", "будь ласка"], ["prowadzić", "вести / керувати"],
+      ["przebaczać", "пробачати"], ["przeciwko", "проти"], ["przedmiot", "предмет"], ["przejście", "перехід"], ["przekonać", "переконати"],
+      ["przepraszam", "вибачте"], ["przerwa", "перерва"], ["przestrzeń", "простір"], ["przeszłość", "минуле"], ["przyczyna", "причина"],
+      ["przyjaciel", "друг"], ["przyjaciółka", "подруга"], ["przyjemność", "задоволення"], ["przyjemny", "приємний"], ["przykład", "приклад"],
+      ["przynosić", "приносити"], ["przypadek", "випадок"], ["przysięga", "присяга"], ["przyszłość", "майбутнє"], ["ptak", "птах"],
+      ["pudełko", "коробка"], ["punkt", "точка / пункт"], ["pusty", "порожній"], ["pytać", "запитувати"], ["pytanie", "питання"],
+      ["rachunek", "рахунок"], ["rada", "порада / рада"], ["radio", "радіо"], ["radość", "радість"], ["ramię", "плече"],
+      ["rano", "вранці"], ["razem", "разом"], ["ręka", "рука"], ["rękawiczka", "рукавичка"], ["restauracja", "ресторан"],
+      ["robak", "черв'як / комаха"], ["robić", "робити"], ["rodzaj", "вид / тип"], ["rodzice", "батьки"], ["rodzina", "сім'я"],
+      ["rok", "рік"], ["rolnik", "фермер"], ["roślina", "рослина"], ["rower", "велосипед"], ["rozmawiać", "розмовляти"],
+      ["rozmowa", "розмова"], ["rozumieć", "розуміти"], ["rozwiązanie", "рішення / розв'язання"], ["różnica", "різниця"], ["różny", "різний"],
+      ["ruch", "рух"], ["ryba", "риба"], ["rynek", "ринок"], ["rysować", "малювати"], ["rzadko", "рідко"],
+      ["rzecz", "річ"], ["rzeka", "річка"], ["rząd", "уряд / ряд"], ["sala", "зала"], ["sałata", "салат"],
+      ["salon", "вітальня"], ["samochód", "автомобіль"], ["samolot", "літак"], ["samotny", "самотній"], ["sąsiad", "сусід"],
+      ["ściana", "стіна"], ["ser", "сир"], ["serce", "серце"], ["sierpień", "серпень"], ["siła", "сила"],
+      ["silny", "сильний"], ["siostra", "сестра"], ["skarb", "скарб"], ["sklep", "магазин"], ["skóra", "шкіра"],
+      ["skrzyżowanie", "перехрестя"], ["słaby", "слабкий"], ["ślad", "слід"], ["słodki", "солодкий"], ["słońce", "сонце"],
+      ["słowo", "слово"], ["słuchać", "слухати"], ["smacznego", "смачного"], ["smak", "смак"], ["śmiech", "сміх"],
+      ["śmieci", "сміття"], ["smutny", "сумний"], ["śniadanie", "сніданок"], ["śnieg", "сніг"], ["sobota", "субота"],
+      ["sok", "сік"], ["sól", "сіль"], ["spać", "спати"], ["spacer", "прогулянка"], ["spodnie", "штани"],
+      ["spokojny", "спокійний"], ["spotkanie", "зустріч"], ["sprawa", "справа"], ["sprzedawca", "продавець"], ["sprzedawać", "продавати"],
+      ["środa", "середа"], ["środek", "середина / засіб"], ["stacja", "станція"], ["stary", "старий"], ["statek", "корабель"],
+      ["stół", "стіл"], ["stopa", "стопа"], ["strach", "страх"], ["strona", "сторінка / сторона"], ["student", "студент"],
+      ["styczeń", "січень"], ["sufit", "стеля"], ["suchy", "сухий"], ["sukces", "успіх"], ["sukienka", "сукня"],
+      ["swoboda", "свобода"], ["sypialnia", "спальня"], ["szafa", "шафа"], ["szansa", "шанс"], ["szczegół", "деталь"],
+      ["szczęście", "щастя"], ["szczęśliwy", "щасливий"], ["szczotka", "щітка"], ["szef", "начальник"], ["szeroki", "широкий"],
+      ["szklanka", "склянка"], ["szkło", "скло"], ["szkoła", "школа"], ["szpital", "лікарня"], ["szukać", "шукати"],
+      ["szybki", "швидкий"], ["szyja", "шия"], ["talerz", "тарілка"], ["tani", "дешевий"], ["tańczyć", "танцювати"],
+      ["targ", "ринок"], ["teatr", "театр"], ["telefon", "телефон"], ["telewizor", "телевізор"], ["temat", "тема"],
+      ["teraz", "зараз"], ["tłum", "натовп"], ["torba", "сумка"], ["towar", "товар"], ["trawa", "трава"],
+      ["trochę", "трохи"], ["trudny", "складний"], ["truskawka", "полуниця"], ["twarz", "обличчя"], ["tydzień", "тиждень"],
+      ["ucho", "вухо"], ["uczeń", "учень"], ["uczyć się", "вчитися"], ["ulica", "вулиця"], ["umowa", "договір / угода"],
+      ["uniwersytet", "університет"], ["urlop", "відпустка"], ["uśmiech", "усмішка"], ["usta", "губи / рот"], ["uwaga", "увага"],
+      ["waga", "вага"], ["wakacje", "канікули / відпустка"], ["walka", "боротьба"], ["warunek", "умова"], ["warzywo", "овоч"],
+      ["wąski", "вузький"], ["ważny", "важливий"], ["wczoraj", "вчора"], ["wiadomość", "повідомлення / новина"], ["wiatr", "вітер"],
+      ["widelec", "виделка"], ["widok", "вид / краєвид"], ["widzieć", "бачити"], ["wieczorem", "ввечері"], ["wiedzieć", "знати"],
+      ["wiek", "вік / століття"], ["wieś", "село"], ["wiosna", "весна"], ["woda", "вода"], ["wojna", "війна"],
+      ["wolny", "вільний / повільний"], ["wrzesień", "вересень"], ["wschód", "схід"], ["wszystko", "все"], ["wtorek", "вівторок"],
+      ["wybór", "вибір"], ["wycieczka", "екскурсія / поїздка"], ["wydarzenie", "подія"], ["wyjście", "вихід"], ["wynik", "результат"],
+      ["wysoki", "високий"], ["wyspa", "острів"], ["wystawa", "виставка"], ["zabawa", "розвага / гра"], ["zachód", "захід"],
+      ["zadanie", "завдання"], ["zakupy", "покупки"], ["zamek", "замок"], ["zamknąć", "закрити"], ["zapach", "запах"],
+      ["zaproszenie", "запрошення"], ["zawsze", "завжди"], ["zdanie", "речення / думка"], ["zdjęcie", "фотографія"], ["zdrowie", "здоров'я"],
+      ["zdrowy", "здоровий"], ["zegar", "годинник"], ["zeszyt", "зошит"], ["zielony", "зелений"], ["ziemia", "земля"],
+      ["zima", "зима"], ["zimno", "холодно"], ["zimny", "холодний"], ["złoto", "золото"], ["zmiana", "зміна"],
+      ["znak", "знак"], ["znany", "відомий"], ["żółty", "жовтий"], ["żona", "дружина"], ["zupa", "суп"],
+      ["zwierzę", "тварина"], ["zwycięstwo", "перемога"], ["zwyczaj", "звичай"], ["życie", "життя"], ["życzenie", "побажання"]
+    ];
+
+    // =========================================================================
+    // 2. СТАН ДОДАТКУ ТА НАЛАШТУВАННЯ СЕСІЇ
+    // =========================================================================
+    const BATCH_SIZE = 10;
+    let allPairs = [];
+    let currentBatch = [];
+    let leftShuffled = [];
+    let rightShuffled = [];
+    let batchIndex = 0;
+    let activeDatasetKey = 'en';
+
+    let hideMode = 'none'; // 'none' | 'left' | 'right'
+    let revealedLeft = {};
+    let revealedRight = {};
+
+    let selectedCard = null;
+    let dragStartCard = null;
+    let isDragging = false;
+    let dragMoved = false;
+    let dragOriginCoords = { x: 0, y: 0 };
+
+    let soundEnabled = true;
+    let toastTimer = null;
+
+    let stats = {
+      batchCorrect: 0,
+      batchErrors: 0,
+      streak: 0,
+      totalCorrect: 0,
+      totalErrors: 0,
+      batchMistakes: new Map()
+    };
+
+    // =========================================================================
+    // 3. ЗВУКОВИЙ СИНТЕЗАТОР (WEB AUDIO API)
+    // =========================================================================
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        if (type === 'correct') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.09); // E5
+          osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.18); // G5
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.22);
+        } else {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(175, now);
+          osc.frequency.exponentialRampToValueAtTime(105, now + 0.22);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        }
+      } catch (e) {
+        // Ігноруємо можливі обмеження автовідтворення звуку
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundToggleBtn').textContent = soundEnabled ? '🔊' : '🔇';
+      showToast(soundEnabled ? 'Звукові ефекти увімкнено' : 'Звук вимкнено', soundEnabled ? '🔊' : '🔇');
+    }
+
+    // =========================================================================
+    // 4. СПЛИВАЮЧІ СПОВІЩЕННЯ (TOAST ЗАМІСТЬ ALERT)
+    // =========================================================================
+    function showToast(message, icon = 'ℹ️') {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastMessage').textContent = message;
+      document.getElementById('toastIcon').textContent = icon;
+      banner.classList.remove('hidden');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3200);
+    }
+
+    // =========================================================================
+    // 5. ІНІЦІАЛІЗАЦІЯ, АДАПТИВНИЙ РЕСАЙЗ ТА КЕРУВАННЯ СЕСІЄЮ
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadDataset('en');
+
+      const datasetSelect = document.getElementById('datasetSelect');
+      datasetSelect.addEventListener('change', (e) => {
+        const val = e.target.value;
+        if (val === 'file') {
+          document.getElementById('fileInput').click();
+          datasetSelect.value = activeDatasetKey;
+        } else if (val === 'url' || val === 'gdoc') {
+          openUrlModal(val);
+          datasetSelect.value = activeDatasetKey;
+        } else {
+          activeDatasetKey = val;
+          loadDataset(val);
+        }
+      });
+
+      document.getElementById('fileInput').addEventListener('change', handleFileUpload);
+
+      setupGlobalInteractionEvents();
+
+      // Перемальовування зафіксованих стрілок та оновлення бігучих строк при зміні роздільної здатності
+      const syncLayout = () => {
+        if (!isDragging) {
+          requestAnimationFrame(() => {
+            clearSvgLines(true);
+            updateAllMarquees();
+          });
+        }
+      };
+
+      window.addEventListener('resize', syncLayout);
+      if (window.visualViewport) {
+        window.visualViewport.addEventListener('resize', syncLayout);
+      }
+    });
+
+    // Алгоритм перемішування Фішера — Єйтса
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function loadDataset(type) {
+      const source = type === 'pl' ? BUILTIN_PL : BUILTIN_EN;
+      allPairs = shuffleArray(source);
+      batchIndex = 0;
+      stats = {
+        batchCorrect: 0,
+        batchErrors: 0,
+        streak: 0,
+        totalCorrect: 0,
+        totalErrors: 0,
+        batchMistakes: new Map()
+      };
+      loadCurrentBatch();
+    }
+
+    function restartSession() {
+      allPairs = shuffleArray(allPairs);
+      batchIndex = 0;
+      stats = {
+        batchCorrect: 0,
+        batchErrors: 0,
+        streak: 0,
+        totalCorrect: 0,
+        totalErrors: 0,
+        batchMistakes: new Map()
+      };
+      closeStatsModal();
+      loadCurrentBatch();
+    }
+
+    function loadCurrentBatch() {
+      const start = batchIndex * BATCH_SIZE;
+      if (start >= allPairs.length) {
+        batchIndex = 0;
+        allPairs = shuffleArray(allPairs);
+      }
+
+      const slice = allPairs.slice(batchIndex * BATCH_SIZE, (batchIndex + 1) * BATCH_SIZE);
+      currentBatch = slice.map((pair, idx) => ({
+        id: idx,
+        left: pair[0],
+        right: pair[1],
+        matched: false
+      }));
+
+      leftShuffled = shuffleArray(currentBatch);
+      rightShuffled = shuffleArray(currentBatch);
+
+      revealedLeft = {};
+      revealedRight = {};
+      selectedCard = null;
+      stats.batchCorrect = 0;
+      stats.batchErrors = 0;
+      stats.batchMistakes.clear();
+
+      renderBatch();
+      updateHeaderInfo();
+    }
+
+    function setHideMode(mode) {
+      hideMode = mode;
+
+      const activeCls = 'text-[11px] min-[390px]:text-xs sm:text-sm font-medium px-2 sm:px-3 py-1 rounded-md whitespace-nowrap transition bg-emerald-600 text-white shadow-sm';
+      const inactiveCls = 'text-[11px] min-[390px]:text-xs sm:text-sm font-medium px-2 sm:px-3 py-1 rounded-md whitespace-nowrap transition text-slate-300 hover:text-white';
+
+      document.getElementById('modeAllBtn').className = mode === 'none' ? activeCls : inactiveCls;
+      document.getElementById('modeLeftBtn').className = mode === 'left' ? activeCls : inactiveCls;
+      document.getElementById('modeRightBtn').className = mode === 'right' ? activeCls : inactiveCls;
+
+      selectedCard = null;
+      renderBatch();
+    }
+
+    // =========================================================================
+    // 6. РЕНДЕРИНГ КАРТОК ТА АВТОМАТИЧНА БІГУЧА СТРОКА (PING-PONG MARQUEE)
+    // =========================================================================
+    function renderBatch() {
+      const leftCol = document.getElementById('leftColumn');
+      const rightCol = document.getElementById('rightColumn');
+      leftCol.innerHTML = '';
+      rightCol.innerHTML = '';
+
+      leftShuffled.forEach((item) => leftCol.appendChild(createCard(item, 'left')));
+      rightShuffled.forEach((item) => rightCol.appendChild(createCard(item, 'right')));
+
+      clearSvgLines(true);
+
+      requestAnimationFrame(() => {
+        updateAllMarquees();
+      });
+    }
+
+    function createCard(item, side) {
+      const div = document.createElement('div');
+      div.dataset.id = item.id;
+      div.dataset.side = side;
+
+      const isHidden =
+        (side === 'left' && hideMode === 'left' && !revealedLeft[item.id]) ||
+        (side === 'right' && hideMode === 'right' && !revealedRight[item.id]);
+
+      // Ідентичні вертикальні розміри для відкритих та прихованих карток (0px зсуву при відкритті)
+      const baseClasses =
+        'word-card flex-1 min-h-0 max-h-[72px] w-full px-2.5 sm:px-3.5 rounded-xl border flex items-center justify-between gap-1.5 cursor-pointer select-none shadow-sm min-w-0 overflow-hidden';
+
+      const textValue = side === 'left' ? item.left : item.right;
+
+      if (item.matched) {
+        div.className = `${baseClasses} bg-slate-900/50 border-emerald-800/40 text-slate-500 cursor-default opacity-45`;
+        div.innerHTML = `
+          <div class="marquee-container flex-1 min-w-0 overflow-hidden whitespace-nowrap flex items-center">
+            <span class="marquee-text font-semibold inline-block leading-tight" style="font-size: clamp(0.95rem, 2.25dvh, 1.35rem);">${escapeHtml(textValue)}</span>
+          </div>
+          <span class="text-emerald-400 font-bold text-sm sm:text-base flex-shrink-0">✓</span>
+        `;
+        return div;
+      }
+
+      if (isHidden) {
+        div.className = `${baseClasses} bg-slate-800/95 border-slate-700 text-slate-400 hover:border-slate-500 hover:text-slate-200`;
+        div.innerHTML = `
+          <div class="marquee-container flex-1 min-w-0 overflow-hidden whitespace-nowrap flex items-center">
+            <span class="marquee-text font-medium italic text-slate-400 inline-block leading-tight" style="font-size: clamp(0.8rem, 1.85dvh, 1.05rem);">🔒 Натисніть, щоб відкрити</span>
+          </div>
+        `;
+      } else {
+        div.className = `${baseClasses} bg-slate-800 border-slate-700 text-slate-100 hover:border-sky-500 hover:bg-slate-750`;
+        div.innerHTML = `
+          <div class="marquee-container flex-1 min-w-0 overflow-hidden whitespace-nowrap flex items-center">
+            <span class="marquee-text font-semibold inline-block leading-tight" style="font-size: clamp(0.95rem, 2.25dvh, 1.35rem);">${escapeHtml(textValue)}</span>
+          </div>
+        `;
+      }
+
+      div.addEventListener('mousedown', (e) => handleStart(e, div, item, side));
+      div.addEventListener('touchstart', (e) => handleStart(e, div, item, side), { passive: false });
+
+      return div;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Вимірювання ширини тексту та активація плавної бігучої строки при переповненні
+    function applyMarqueeToCard(cardEl) {
+      const containerEl = cardEl.querySelector('.marquee-container');
+      const textEl = cardEl.querySelector('.marquee-text');
+      if (!containerEl || !textEl) return;
+
+      textEl.classList.remove('animate-marquee');
+      textEl.style.removeProperty('--marquee-offset');
+      textEl.style.removeProperty('--marquee-duration');
+
+      const overflow = textEl.scrollWidth - containerEl.clientWidth;
+      if (overflow > 2) {
+        const offsetPx = Math.ceil(overflow + 8);
+        const durationSec = Math.max(3.6, Math.min(9, offsetPx / 22));
+        textEl.style.setProperty('--marquee-offset', `-${offsetPx}px`);
+        textEl.style.setProperty('--marquee-duration', `${durationSec.toFixed(1)}s`);
+        textEl.classList.add('animate-marquee');
+      }
+    }
+
+    function updateAllMarquees() {
+      document.querySelectorAll('.word-card').forEach(applyMarqueeToCard);
+    }
+
+    // Розкриття однієї прихованої картки без зміни висоти рядка
+    function revealSingleCard(cardEl, item, side) {
+      if (side === 'left') revealedLeft[item.id] = true;
+      else revealedRight[item.id] = true;
+
+      const textValue = side === 'left' ? item.left : item.right;
+      cardEl.className =
+        'word-card flex-1 min-h-0 max-h-[72px] w-full px-2.5 sm:px-3.5 rounded-xl border flex items-center justify-between gap-1.5 cursor-pointer select-none shadow-sm min-w-0 overflow-hidden bg-slate-800 border-slate-700 text-slate-100 hover:border-sky-500 hover:bg-slate-750';
+      cardEl.innerHTML = `
+        <div class="marquee-container flex-1 min-w-0 overflow-hidden whitespace-nowrap flex items-center">
+          <span class="marquee-text font-semibold inline-block leading-tight" style="font-size: clamp(0.95rem, 2.25dvh, 1.35rem);">${escapeHtml(textValue)}</span>
+        </div>
+      `;
+      applyMarqueeToCard(cardEl);
+    }
+
+    // =========================================================================
+    // 7. ВЗАЄМОДІЯ (DRAG + TAP-TO-CONNECT) ТА ПЛАВНІ SVG КРИВІ БЕЗЬЄ
+    // =========================================================================
+    function handleStart(e, cardEl, item, side) {
+      if (item.matched) return;
+      if (e.type === 'touchstart') {
+        e.preventDefault(); // Запобігаємо вертикальній прокрутці екрана під час дотику
+      }
+
+      const isHidden =
+        (side === 'left' && hideMode === 'left' && !revealedLeft[item.id]) ||
+        (side === 'right' && hideMode === 'right' && !revealedRight[item.id]);
+
+      if (isHidden) {
+        revealSingleCard(cardEl, item, side);
+      }
+
+      // Режим вибору натисканням по черзі: якщо вже обрано картку в протилежній колонці
+      if (selectedCard && selectedCard.side !== side && !selectedCard.item.matched) {
+        const prevSelected = selectedCard;
+        clearSelection();
+        resetDragState();
+        checkMatch(prevSelected, { el: cardEl, item, side });
+        return;
+      }
+
+      const wasSameCard = selectedCard && selectedCard.el === cardEl;
+      clearSelection();
+
+      selectedCard = { el: cardEl, item, side, wasSameCard };
+      cardEl.classList.add('border-sky-400', 'bg-sky-950/50', 'ring-2', 'ring-sky-500/35');
+
+      const point = e.touches ? e.touches[0] : e;
+      dragStartCard = { el: cardEl, item, side };
+      isDragging = true;
+      dragMoved = false;
+      dragOriginCoords = { x: point.clientX, y: point.clientY };
+
+      // Миттєве встановлення початкового якоря ДО показу лінії (виключає стрибок з кута 0,0)
+      const anchor = getCardAnchor(cardEl, side);
+      updateDragLine(anchor.x, anchor.y, anchor.x, anchor.y, side);
+      document.getElementById('dragPath').classList.remove('hidden');
+    }
+
+    function clearSelection() {
+      if (selectedCard && selectedCard.el) {
+        selectedCard.el.classList.remove('border-sky-400', 'bg-sky-950/50', 'ring-2', 'ring-sky-500/35');
+      }
+      selectedCard = null;
+    }
+
+    function setupGlobalInteractionEvents() {
+      const onMove = (e) => {
+        if (!isDragging || !dragStartCard) return;
+        if (e.touches) {
+          e.preventDefault();
+        }
+
+        const point = e.touches ? e.touches[0] : e;
+        const dist = Math.hypot(point.clientX - dragOriginCoords.x, point.clientY - dragOriginCoords.y);
+        if (dist > 8) {
+          dragMoved = true;
+        }
+
+        const svg = document.getElementById('svgCanvas');
+        const svgRect = svg.getBoundingClientRect();
+
+        const startAnchor = getCardAnchor(dragStartCard.el, dragStartCard.side);
+        const currentX = point.clientX - svgRect.left;
+        const currentY = point.clientY - svgRect.top;
+
+        updateDragLine(startAnchor.x, startAnchor.y, currentX, currentY, dragStartCard.side);
+      };
+
+      const onEnd = (e) => {
+        if (!isDragging || !dragStartCard) return;
+
+        const point = e.changedTouches ? e.changedTouches[0] : e;
+        const hitEl = document.elementFromPoint(point.clientX, point.clientY);
+        const targetCardEl = hitEl ? hitEl.closest('.word-card') : null;
+
+        if (targetCardEl && targetCardEl !== dragStartCard.el) {
+          const targetSide = targetCardEl.dataset.side;
+          const targetId = parseInt(targetCardEl.dataset.id, 10);
+
+          if (targetSide && targetSide !== dragStartCard.side) {
+            const targetItem = currentBatch.find((i) => i.id === targetId);
+            if (targetItem && !targetItem.matched) {
+              const source = dragStartCard;
+              clearSelection();
+              resetDragState();
+              checkMatch(source, { el: targetCardEl, item: targetItem, side: targetSide });
+              return;
+            }
+          }
+        }
+
+        if (!dragMoved && selectedCard && selectedCard.wasSameCard) {
+          clearSelection();
+        }
+
+        resetDragState();
+      };
+
+      window.addEventListener('mousemove', onMove);
+      window.addEventListener('touchmove', onMove, { passive: false });
+      window.addEventListener('mouseup', onEnd);
+      window.addEventListener('touchend', onEnd);
+      window.addEventListener('touchcancel', resetDragState);
+    }
+
+    function getCardAnchor(cardEl, side) {
+      const svg = document.getElementById('svgCanvas');
+      const svgRect = svg.getBoundingClientRect();
+      const cardRect = cardEl.getBoundingClientRect();
+
+      const y = cardRect.top + cardRect.height / 2 - svgRect.top;
+      const x = side === 'left'
+        ? cardRect.right - svgRect.left
+        : cardRect.left - svgRect.left;
+
+      return { x, y };
+    }
+
+    function buildBezierPath(x1, y1, x2, y2, startSide) {
+      const dx = Math.max(24, Math.abs(x2 - x1) * 0.48);
+      const dir = startSide === 'left' ? 1 : -1;
+      const cx1 = x1 + dir * dx;
+      const cx2 = x2 - dir * dx;
+      return `M ${x1} ${y1} C ${cx1} ${y1}, ${cx2} ${y2}, ${x2} ${y2}`;
+    }
+
+    function updateDragLine(x1, y1, x2, y2, startSide) {
+      const path = document.getElementById('dragPath');
+      path.setAttribute('d', buildBezierPath(x1, y1, x2, y2, startSide));
+    }
+
+    function resetDragState() {
+      dragStartCard = null;
+      isDragging = false;
+      dragMoved = false;
+      document.getElementById('dragPath').classList.add('hidden');
+    }
+
+    function checkMatch(source, target) {
+      const isCorrect = source.item.id === target.item.id;
+
+      if (isCorrect) {
+        playSound('correct');
+        source.item.matched = true;
+        stats.batchCorrect++;
+        stats.totalCorrect++;
+        stats.streak++;
+
+        renderBatch();
+        updateHeaderInfo();
+
+        if (stats.batchCorrect === currentBatch.length) {
+          setTimeout(showStatsModal, 380);
+        }
+      } else {
+        playSound('wrong');
+        stats.batchErrors++;
+        stats.totalErrors++;
+        stats.streak = 0;
+
+        stats.batchMistakes.set(source.item.id, source.item);
+        stats.batchMistakes.set(target.item.id, target.item);
+
+        drawTempErrorLine(source.el, target.el);
+
+        source.el.classList.add('animate-shake', 'border-rose-500', 'bg-rose-950/40');
+        target.el.classList.add('animate-shake', 'border-rose-500', 'bg-rose-950/40');
+
+        setTimeout(() => {
+          source.el.classList.remove('animate-shake', 'border-rose-500', 'bg-rose-950/40');
+          target.el.classList.remove('animate-shake', 'border-rose-500', 'bg-rose-950/40');
+        }, 400);
+
+        updateHeaderInfo();
+      }
+    }
+
+    function drawPermanentLine(el1, el2) {
+      const svg = document.getElementById('svgCanvas');
+      const side1 = el1.dataset.side;
+      const a1 = getCardAnchor(el1, side1);
+      const a2 = getCardAnchor(el2, el2.dataset.side);
+
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', buildBezierPath(a1.x, a1.y, a2.x, a2.y, side1));
+      path.setAttribute('fill', 'none');
+      path.setAttribute('stroke', '#10b981');
+      path.setAttribute('stroke-width', '2.5');
+      path.setAttribute('marker-end', 'url(#arrow-correct)');
+
+      svg.appendChild(path);
+    }
+
+    function drawTempErrorLine(el1, el2) {
+      const svg = document.getElementById('svgCanvas');
+      const side1 = el1.dataset.side;
+      const a1 = getCardAnchor(el1, side1);
+      const a2 = getCardAnchor(el2, el2.dataset.side);
+
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('d', buildBezierPath(a1.x, a1.y, a2.x, a2.y, side1));
+      path.setAttribute('fill', 'none');
+      path.setAttribute('stroke', '#ef4444');
+      path.setAttribute('stroke-width', '2.5');
+      path.setAttribute('marker-end', 'url(#arrow-wrong)');
+
+      svg.appendChild(path);
+      setTimeout(() => path.remove(), 500);
+    }
+
+    function clearSvgLines(keepMatched = false) {
+      const svg = document.getElementById('svgCanvas');
+      svg.querySelectorAll('path:not(#dragPath)').forEach((p) => p.remove());
+
+      if (keepMatched) {
+        currentBatch
+          .filter((item) => item.matched)
+          .forEach((item) => {
+            const leftEl = document.querySelector(`.word-card[data-id="${item.id}"][data-side="left"]`);
+            const rightEl = document.querySelector(`.word-card[data-id="${item.id}"][data-side="right"]`);
+            if (leftEl && rightEl) {
+              drawPermanentLine(leftEl, rightEl);
+            }
+          });
+      }
+    }
+
+    // =========================================================================
+    // 8. ОНОВЛЕННЯ СТАТИСТИКИ ТА МОДАЛЬНІ ВІКНА
+    // =========================================================================
+    function updateHeaderInfo() {
+      const totalAttempts = stats.totalCorrect + stats.totalErrors;
+      const acc = totalAttempts > 0 ? Math.round((stats.totalCorrect / totalAttempts) * 100) : 100;
+      const totalBatches = Math.max(1, Math.ceil(allPairs.length / BATCH_SIZE));
+
+      document.getElementById('batchInfo').textContent = `${batchIndex + 1}/${totalBatches}`;
+      document.getElementById('accuracyInfo').textContent = `${acc}%`;
+
+      const streakBadge = document.getElementById('streakBadge');
+      if (stats.streak >= 3) {
+        streakBadge.textContent = `🔥 Серія: ${stats.streak}`;
+        streakBadge.classList.remove('hidden');
+      } else {
+        streakBadge.classList.add('hidden');
+      }
+    }
+
+    function showStatsModal() {
+      const batchAttempts = stats.batchCorrect + stats.batchErrors;
+      const batchAcc = batchAttempts > 0 ? Math.round((stats.batchCorrect / batchAttempts) * 100) : 100;
+
+      const sessionAttempts = stats.totalCorrect + stats.totalErrors;
+      const sessionAcc = sessionAttempts > 0 ? Math.round((stats.totalCorrect / sessionAttempts) * 100) : 100;
+
+      document.getElementById('modalPairsCount').textContent = currentBatch.length;
+      document.getElementById('modalErrorsCount').textContent = stats.batchErrors;
+      document.getElementById('modalBatchAccuracy').textContent = `${batchAcc}%`;
+      document.getElementById('modalSessionAccuracy').textContent = `${sessionAcc}%`;
+
+      const mistakesBox = document.getElementById('mistakesReviewBox');
+      const mistakesList = document.getElementById('mistakesList');
+      mistakesList.innerHTML = '';
+
+      if (stats.batchMistakes.size > 0) {
+        stats.batchMistakes.forEach((item) => {
+          const li = document.createElement('li');
+          li.className = 'flex items-center justify-between gap-2 py-0.5 border-b border-slate-800/80 last:border-0';
+          li.innerHTML = `<span class="font-semibold text-slate-200 truncate">${escapeHtml(item.left)}</span><span class="text-slate-400 truncate text-right">${escapeHtml(item.right)}</span>`;
+          mistakesList.appendChild(li);
+        });
+        mistakesBox.classList.remove('hidden');
+      } else {
+        mistakesBox.classList.add('hidden');
+      }
+
+      document.getElementById('statsModal').classList.remove('hidden');
+    }
+
+    function closeStatsModal() {
+      document.getElementById('statsModal').classList.add('hidden');
+    }
+
+    function nextBatch() {
+      closeStatsModal();
+      batchIndex++;
+      loadCurrentBatch();
+    }
+
+    // =========================================================================
+    // 9. ГНУЧКИЙ ПАРСЕР ЛОКАЛЬНИХ ФАЙЛІВ (.TXT, .DOC, .DOCX) ТА GITHUB RAW URL
+    // =========================================================================
+    async function handleFileUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      await openFileObject(file);
+      e.target.value = '';
+    }
+
+    // Відкриває файл, вибраний вручну або надісланий з іншого застосунку.
+    // Тип визначається за розширенням, а якщо його немає — за першими байтами.
+    async function openFileObject(file) {
+      const name = (file.name || '').toLowerCase();
+      try {
+        const head = new Uint8Array(await file.slice(0, 4).arrayBuffer());
+        const isZip = head[0] === 0x50 && head[1] === 0x4B;
+        const isOle = head[0] === 0xD0 && head[1] === 0xCF;
+
+        if (name.endsWith('.gdoc')) {
+          await loadGdocShortcut(await file.text(), file.name);
+        } else if (name.endsWith('.docx') || isZip) {
+          showToast('Читання документа Word...', '⏳');
+          const result = await readDocxFile(await file.arrayBuffer());
+          loadWordResult(result, file.name || 'документ Word');
+        } else if (name.endsWith('.doc') || isOle) {
+          showToast('Читання документа Word...', '⏳');
+          const result = readDocFile(await file.arrayBuffer());
+          loadWordResult(result, file.name || 'документ Word');
+        } else {
+          parseAndLoadText(await file.text(), file.name || 'файл');
+        }
+      } catch (err) {
+        console.error(err);
+        showToast(err.message || 'Не вдалося прочитати вибраний файл.', '⚠️');
+      }
+    }
+
+    function showUrlError(message) {
+      const box = document.getElementById('urlError');
+      box.textContent = message;
+      box.classList.toggle('hidden', !message);
+    }
+
+    function closeUrlModal() {
+      document.getElementById('urlModal').classList.add('hidden');
+    }
+
+    function openUrlModal(mode) {
+      const isGoogle = mode === 'gdoc';
+      document.getElementById('urlModalIcon').textContent = isGoogle ? '📄' : '🔗';
+      document.getElementById('urlModalTitle').textContent = isGoogle
+        ? 'Відкрити документ Google Docs'
+        : 'Завантажити словник за посиланням (URL)';
+      document.getElementById('urlModalText').innerHTML = isGoogle
+        ? 'Вставте посилання на документ Google Docs. Доступ до документа має бути <b class="text-slate-200">«Усі, хто має посилання»</b> (Поділитися → Загальний доступ).'
+        : 'Вставте пряме посилання на текстовий файл (наприклад, GitHub RAW URL) або на документ Google Docs у форматі <code class="text-sky-400">фраза - переклад</code>:';
+      const input = document.getElementById('urlInput');
+      input.placeholder = isGoogle
+        ? 'https://docs.google.com/document/d/.../edit'
+        : 'https://raw.githubusercontent.com/.../words.txt';
+      showUrlError('');
+      document.getElementById('urlModal').classList.remove('hidden');
+      input.focus();
+    }
+
+    // =========================================================================
+    // 11. ДОКУМЕНТИ GOOGLE DOCS
+    // =========================================================================
+    // Документ Google береться за посиланням через експорт у HTML
+    // (зберігаються і абзаци, і таблиці). Працює для документів з доступом
+    // «Усі, хто має посилання» або опублікованих в Інтернеті.
+
+    function parseGoogleUrl(url) {
+      let m = url.match(/docs\.google\.com\/document\/d\/e\/([\w-]+)/);
+      if (m) {
+        return { label: 'Google Docs', urls: [`https://docs.google.com/document/d/e/${m[1]}/pub`] };
+      }
+      m = url.match(/docs\.google\.com\/document\/(?:u\/\d+\/)?d\/([\w-]{20,})/);
+      if (m) {
+        return { label: 'Google Docs', urls: googleExportUrls(m[1]) };
+      }
+      m = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?.*id=)([\w-]{20,})/);
+      if (m) {
+        return {
+          label: 'Google Drive',
+          urls: googleExportUrls(m[1]).concat(`https://drive.google.com/uc?export=download&id=${m[1]}`)
+        };
+      }
+      return null;
+    }
+
+    function googleExportUrls(id) {
+      return [
+        `https://docs.google.com/document/d/${id}/export?format=html`,
+        `https://docs.google.com/document/d/${id}/export?format=txt`
+      ];
+    }
+
+    // Завантажує відповідь і перетворює її на результат { pairs, lines }
+    // залежно від того, що прийшло: .docx, .doc, HTML або звичайний текст.
+    async function responseToResult(response) {
+      const buffer = await response.arrayBuffer();
+      const bytes = new Uint8Array(buffer);
+
+      if (bytes[0] === 0x50 && bytes[1] === 0x4B) {
+        return readDocxFile(buffer);
+      }
+      if (bytes[0] === 0xD0 && bytes[1] === 0xCF) {
+        return readDocFile(buffer);
+      }
+
+      const text = new TextDecoder('utf-8').decode(bytes);
+      const type = response.headers.get('content-type') || '';
+      if (type.includes('html') || /^\s*<(!doctype|html|head|body|meta)/i.test(text)) {
+        return readHtmlDoc(text);
+      }
+      return { pairs: [], lines: text.split(/\r?\n/) };
+    }
+
+    async function loadGoogleDoc(info) {
+      let lastError = null;
+      for (const url of info.urls) {
+        try {
+          const response = await fetch(url);
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          const result = await responseToResult(response);
+          if (result.pairs.length || parseLines(result.lines.join('\n')).length) {
+            return loadWordResult(result, info.label);
+          }
+          lastError = new Error('У документі не знайдено пар слів.');
+        } catch (err) {
+          lastError = err;
+        }
+      }
+      console.error(lastError);
+      let message;
+      if (lastError && lastError.message === 'У документі не знайдено пар слів.') {
+        message = 'У документі не знайдено пар. Формат: "фраза - переклад" або таблиця з двох колонок.';
+        showToast('У документі не знайдено пар.', '⚠️');
+      } else {
+        // Закритий документ Google віддає лише після входу в акаунт,
+        // а сторінка зі словником не має доступу до вашого входу в Google.
+        message = 'Документ закритий: Google не віддає його без входу в акаунт. ' +
+          'Варіант 1: на Google Диску ⋮ → «Надіслати копію» → Word (.docx) → Word Matcher. ' +
+          'Варіант 2: «Поділитися» → Загальний доступ → «Усі, хто має посилання» (Читач).';
+        showToast('Не вдалося відкрити документ Google', '❌');
+      }
+      showUrlError(message);
+      return false;
+    }
+
+    // Файл .gdoc з Google Диска для комп'ютера — це ярлик з адресою документа
+    async function loadGdocShortcut(text, fileName) {
+      let data;
+      try {
+        data = JSON.parse(text);
+      } catch (err) {
+        throw new Error('Файл .gdoc пошкоджений.');
+      }
+      const url = data.url || (data.doc_id ? `https://docs.google.com/document/d/${data.doc_id}/edit` : '');
+      const info = parseGoogleUrl(url);
+      if (!info) {
+        throw new Error('У файлі .gdoc немає адреси документа Google.');
+      }
+      showToast('Відкриття документа Google...', '⏳');
+      info.label = fileName;
+      return loadGoogleDoc(info);
+    }
+
+    async function loadFromUrl() {
+      const url = document.getElementById('urlInput').value.trim();
+      if (!url) {
+        showToast('Введіть коректне посилання URL.', '⚠️');
+        return;
+      }
+
+      showUrlError('');
+      const google = parseGoogleUrl(url);
+      if (google) {
+        showToast('Відкриття документа Google...', '⏳');
+        const loaded = await loadGoogleDoc(google);
+        if (loaded) closeUrlModal();
+        return;
+      }
+
+      try {
+        showToast('Завантаження словника...', '⏳');
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const result = await responseToResult(response);
+        const loaded = loadWordResult(result, 'URL');
+        if (loaded) closeUrlModal();
+      } catch (err) {
+        console.error(err);
+        showToast('Помилка завантаження за URL.', '❌');
+        showUrlError('Не вдалося завантажити файл. Перевірте посилання: сайт має дозволяти завантаження з інших сторінок (CORS).');
+      }
+    }
+
+    // Прибирає лише нумерацію на початку рядка ("1.", "2)", "3]").
+    // Числа всередині та в кінці фрази залишаються: "Word 1", "Room 101".
+    function cleanWordPart(str) {
+      return str.replace(/^\s*\d+\s*[\.\)\]]\s*/, '').trim();
+    }
+
+    // Розділяє рядок "фраза - переклад" на дві частини.
+    // Усе, що стоїть до першого тире, — це фраза (може містити коми, дефіси, двокрапки).
+    // Порядок пошуку роздільника:
+    //   1) табуляція;
+    //   2) тире з пробілом хоча б з одного боку: " - ", "- ", " -" (так само – і —);
+    //   3) довге або середнє тире без пробілів: "—", "–";
+    //   4) старі варіанти ":", "=", ",", "-" — лише якщо тире немає взагалі.
+    function splitPhrase(line) {
+      const patterns = [
+        /^(.+?)\t+(.+)$/,
+        /^(.+?)(?:\s+[-–—]\s*|\s*[-–—]\s+)(.+)$/,
+        /^(.+?)\s*[–—]\s*(.+)$/,
+        /^(.+?)\s*(?:-|:|=|,)\s*(.+)$/
+      ];
+      for (const pattern of patterns) {
+        const match = line.match(pattern);
+        if (match) return match;
+      }
+      return null;
+    }
+
+    function parseLines(text) {
+      const lines = text.split(/\r?\n/);
+      const parsed = [];
+
+      lines.forEach((rawLine) => {
+        const line = rawLine.trim();
+        if (!line || line.startsWith('#') || line.startsWith('//')) return;
+
+        const match = splitPhrase(line);
+        if (match) {
+          const orig = cleanWordPart(match[1]);
+          const trans = cleanWordPart(match[2]);
+
+          if (orig && trans) {
+            parsed.push([orig, trans]);
+          }
+        }
+      });
+
+      return parsed;
+    }
+
+    function loadPairs(parsed, sourceLabel) {
+      if (parsed.length > 0) {
+        allPairs = shuffleArray(parsed);
+        batchIndex = 0;
+        stats = {
+          batchCorrect: 0,
+          batchErrors: 0,
+          streak: 0,
+          totalCorrect: 0,
+          totalErrors: 0,
+          batchMistakes: new Map()
+        };
+        loadCurrentBatch();
+        showToast(`Завантажено ${parsed.length} пар слів (${sourceLabel})`, '✅');
+        return true;
+      } else {
+        showToast('Не знайдено пар слів. Очікуваний формат: "слово - переклад" або таблиця з двох колонок', '⚠️');
+        return false;
+      }
+    }
+
+    function parseAndLoadText(text, sourceLabel = 'файл') {
+      return loadPairs(parseLines(text), sourceLabel);
+    }
+
+    // =========================================================================
+    // 10. ЧИТАННЯ ДОКУМЕНТІВ WORD (.DOCX ТА .DOC)
+    // =========================================================================
+    // Пари беруться з таблиць (перші дві змістовні колонки рядка)
+    // і зі звичайних абзаців у форматі "слово - переклад".
+
+    function loadWordResult(result, sourceLabel) {
+      const parsed = result.pairs.concat(parseLines(result.lines.join('\n')));
+      return loadPairs(parsed, sourceLabel);
+    }
+
+    function addTableRow(cells, result) {
+      const useful = cells
+        .map((c) => c.replace(/\s+/g, ' ').trim())
+        .filter((c) => c && !/^[\d\s.,№#()\[\]\-–—]+$/.test(c));
+
+      const isHeader = (c) => /^(слово|слова|переклад|значення|термін|word|words|translation|meaning|english|англійська|українська|польська|polski)$/i.test(c);
+      if (useful.length >= 2 && isHeader(useful[0]) && isHeader(useful[1])) {
+        return;
+      }
+
+      if (useful.length >= 2) {
+        const orig = cleanWordPart(useful[0]);
+        const trans = cleanWordPart(useful[1]);
+        if (orig && trans) {
+          result.pairs.push([orig, trans]);
+        }
+      } else if (useful.length === 1) {
+        result.lines.push(useful[0]);
+      }
+    }
+
+    // ---- .docx: це ZIP-архів, у якому текст лежить у word/document.xml ----
+
+    async function unzipEntry(buffer, entryName) {
+      const bytes = new Uint8Array(buffer);
+      const view = new DataView(buffer);
+
+      let eocd = -1;
+      const minPos = Math.max(0, bytes.length - 65557);
+      for (let i = bytes.length - 22; i >= minPos; i--) {
+        if (view.getUint32(i, true) === 0x06054b50) {
+          eocd = i;
+          break;
+        }
+      }
+      if (eocd < 0) {
+        throw new Error('Файл .docx пошкоджений або це не документ Word.');
+      }
+
+      const count = view.getUint16(eocd + 10, true);
+      let p = view.getUint32(eocd + 16, true);
+      const utf8 = new TextDecoder('utf-8');
+
+      for (let i = 0; i < count; i++) {
+        if (view.getUint32(p, true) !== 0x02014b50) break;
+
+        const method = view.getUint16(p + 10, true);
+        const compSize = view.getUint32(p + 20, true);
+        const nameLen = view.getUint16(p + 28, true);
+        const extraLen = view.getUint16(p + 30, true);
+        const commentLen = view.getUint16(p + 32, true);
+        const localOffset = view.getUint32(p + 42, true);
+        const name = utf8.decode(bytes.subarray(p + 46, p + 46 + nameLen));
+
+        if (name === entryName) {
+          const localNameLen = view.getUint16(localOffset + 26, true);
+          const localExtraLen = view.getUint16(localOffset + 28, true);
+          const start = localOffset + 30 + localNameLen + localExtraLen;
+          const data = bytes.subarray(start, start + compSize);
+
+          if (method === 0) {
+            return utf8.decode(data);
+          }
+          if (method === 8) {
+            const stream = new Blob([data]).stream()
+              .pipeThrough(new DecompressionStream('deflate-raw'));
+            return await new Response(stream).text();
+          }
+          throw new Error('Непідтримуваний спосіб стиснення у файлі .docx.');
+        }
+
+        p += 46 + nameLen + extraLen + commentLen;
+      }
+      return null;
+    }
+
+    async function readDocxFile(buffer) {
+      const xml = await unzipEntry(buffer, 'word/document.xml');
+      if (!xml) {
+        throw new Error('У файлі не знайдено тексту документа Word.');
+      }
+
+      const W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+      const doc = new DOMParser().parseFromString(xml, 'application/xml');
+      const result = { pairs: [], lines: [] };
+
+      const paragraphText = (p) => {
+        let text = '';
+        for (const el of p.getElementsByTagNameNS(W, '*')) {
+          if (el.localName === 't') text += el.textContent;
+          else if (el.localName === 'tab') text += '\t';
+          else if (el.localName === 'br' || el.localName === 'cr') text += '\n';
+        }
+        return text;
+      };
+
+      const cellText = (tc) => Array.from(tc.getElementsByTagNameNS(W, 'p'))
+        .map(paragraphText)
+        .join(' ');
+
+      const walk = (node) => {
+        for (const child of Array.from(node.children)) {
+          if (child.namespaceURI === W && child.localName === 'p') {
+            result.lines.push(...paragraphText(child).split('\n'));
+          } else if (child.namespaceURI === W && child.localName === 'tbl') {
+            for (const tr of child.getElementsByTagNameNS(W, 'tr')) {
+              const cells = Array.from(tr.children)
+                .filter((c) => c.namespaceURI === W && c.localName === 'tc')
+                .map(cellText);
+              addTableRow(cells, result);
+            }
+          } else {
+            walk(child);
+          }
+        }
+      };
+
+      const body = doc.getElementsByTagNameNS(W, 'body')[0];
+      if (!body) {
+        throw new Error('Не вдалося розібрати документ Word.');
+      }
+      walk(body);
+      return result;
+    }
+
+    // ---- .doc: старий формат Word 97-2003 (контейнер OLE / Compound File) ----
+
+    function readCompoundFile(buffer) {
+      const bytes = new Uint8Array(buffer);
+      const view = new DataView(buffer);
+      if (bytes.length < 512 ||
+          view.getUint32(0, true) !== 0xE011CFD0 ||
+          view.getUint32(4, true) !== 0xE11AB1A1) {
+        return null;
+      }
+
+      const END = 0xFFFFFFFA;
+      const sectorSize = 1 << view.getUint16(30, true);
+      const miniSectorSize = 1 << view.getUint16(32, true);
+      const numFatSectors = view.getUint32(44, true);
+      const firstDirSector = view.getUint32(48, true);
+      const miniCutoff = view.getUint32(56, true);
+      const firstMiniFat = view.getUint32(60, true);
+      const firstDifat = view.getUint32(68, true);
+      const sectorOffset = (s) => (s + 1) * sectorSize;
+
+      const fatSectors = [];
+      for (let i = 0; i < 109 && fatSectors.length < numFatSectors; i++) {
+        fatSectors.push(view.getUint32(76 + i * 4, true));
+      }
+      let difat = firstDifat;
+      while (fatSectors.length < numFatSectors && difat < END) {
+        const off = sectorOffset(difat);
+        const perSector = sectorSize / 4 - 1;
+        for (let i = 0; i < perSector && fatSectors.length < numFatSectors; i++) {
+          fatSectors.push(view.getUint32(off + i * 4, true));
+        }
+        difat = view.getUint32(off + perSector * 4, true);
+      }
+
+      const fat = [];
+      for (const s of fatSectors) {
+        const off = sectorOffset(s);
+        for (let i = 0; i < sectorSize / 4; i++) {
+          fat.push(view.getUint32(off + i * 4, true));
+        }
+      }
+
+      const chain = (start, table) => {
+        const list = [];
+        let s = start;
+        while (s < END && list.length < table.length + 1) {
+          list.push(s);
+          s = table[s];
+        }
+        return list;
+      };
+
+      const readChain = (start) => {
+        const sectors = chain(start, fat);
+        const out = new Uint8Array(sectors.length * sectorSize);
+        sectors.forEach((s, i) => {
+          out.set(bytes.subarray(sectorOffset(s), sectorOffset(s) + sectorSize), i * sectorSize);
+        });
+        return out;
+      };
+
+      const dir = readChain(firstDirSector);
+      const dirView = new DataView(dir.buffer);
+      const utf16 = new TextDecoder('utf-16le');
+      const entries = [];
+      for (let off = 0; off + 128 <= dir.length; off += 128) {
+        const nameLen = dirView.getUint16(off + 64, true);
+        entries.push({
+          name: nameLen > 2 ? utf16.decode(dir.subarray(off, off + nameLen - 2)) : '',
+          type: dir[off + 66],
+          start: dirView.getUint32(off + 116, true),
+          size: dirView.getUint32(off + 120, true)
+        });
+      }
+
+      const miniStream = entries.length ? readChain(entries[0].start) : new Uint8Array(0);
+      const miniFat = [];
+      if (firstMiniFat < END) {
+        const data = readChain(firstMiniFat);
+        const dv = new DataView(data.buffer);
+        for (let i = 0; i < data.length / 4; i++) {
+          miniFat.push(dv.getUint32(i * 4, true));
+        }
+      }
+
+      return (streamName) => {
+        const entry = entries.find((e) => e.name === streamName && e.type === 2);
+        if (!entry) return null;
+
+        if (entry.size < miniCutoff) {
+          const sectors = chain(entry.start, miniFat);
+          const out = new Uint8Array(sectors.length * miniSectorSize);
+          sectors.forEach((s, i) => {
+            out.set(miniStream.subarray(s * miniSectorSize, (s + 1) * miniSectorSize), i * miniSectorSize);
+          });
+          return out.subarray(0, entry.size);
+        }
+        return readChain(entry.start).subarray(0, entry.size);
+      };
+    }
+
+    function readDocFile(buffer) {
+      const bytes = new Uint8Array(buffer);
+      const head = new TextDecoder('latin1').decode(bytes.subarray(0, 1024)).trimStart();
+
+      if (head.startsWith('PK')) {
+        throw new Error('Це файл формату .docx з розширенням .doc. Змініть розширення на .docx.');
+      }
+      if (head.startsWith('{\\rtf')) {
+        throw new Error('Цей файл .doc насправді у форматі RTF. Відкрийте його у Word і збережіть як .docx.');
+      }
+      if (head.startsWith('<') || head.toLowerCase().includes('<html')) {
+        return readHtmlDoc(new TextDecoder('utf-8').decode(bytes));
+      }
+
+      const getStream = readCompoundFile(buffer);
+      if (!getStream) {
+        throw new Error('Файл не схожий на документ Word .doc.');
+      }
+
+      const wordDoc = getStream('WordDocument');
+      if (!wordDoc || wordDoc.length < 0x1AA) {
+        throw new Error('У файлі .doc не знайдено тексту документа.');
+      }
+      const wv = new DataView(wordDoc.buffer, wordDoc.byteOffset, wordDoc.byteLength);
+      if (wv.getUint16(0, true) !== 0xA5EC) {
+        throw new Error('Дуже старий формат Word (до 97) не підтримується. Збережіть файл як .docx.');
+      }
+
+      const flags = wv.getUint16(0x0A, true);
+      if (flags & 0x0100) {
+        throw new Error('Документ захищений паролем.');
+      }
+
+      const table = getStream((flags & 0x0200) ? '1Table' : '0Table');
+      if (!table) {
+        throw new Error('Не вдалося прочитати структуру документа .doc.');
+      }
+      const tv = new DataView(table.buffer, table.byteOffset, table.byteLength);
+
+      const ccpText = wv.getInt32(0x4C, true);
+      const fcClx = wv.getUint32(0x1A2, true);
+      const lcbClx = wv.getUint32(0x1A6, true);
+
+      const cp1252 = new TextDecoder('windows-1252');
+      const utf16 = new TextDecoder('utf-16le');
+      let text = '';
+      let pos = fcClx;
+
+      while (pos < fcClx + lcbClx) {
+        const type = table[pos];
+        if (type === 1) {
+          pos += 3 + tv.getUint16(pos + 1, true);
+        } else if (type === 2) {
+          const lcb = tv.getUint32(pos + 1, true);
+          const start = pos + 5;
+          const count = (lcb - 4) / 12;
+          for (let i = 0; i < count; i++) {
+            const cpStart = tv.getUint32(start + i * 4, true);
+            const cpEnd = tv.getUint32(start + (i + 1) * 4, true);
+            if (cpStart >= ccpText) break;
+            const len = Math.min(cpEnd, ccpText) - cpStart;
+            let fc = tv.getUint32(start + (count + 1) * 4 + i * 8 + 2, true);
+            if (fc & 0x40000000) {
+              fc = (fc & 0x3FFFFFFF) / 2;
+              text += cp1252.decode(wordDoc.subarray(fc, fc + len));
+            } else {
+              text += utf16.decode(wordDoc.subarray(fc, fc + len * 2));
+            }
+          }
+          break;
+        } else {
+          break;
+        }
+      }
+
+      return docTextToResult(text);
+    }
+
+    function docTextToResult(rawText) {
+      // Поля Word: \x13 код \x14 результат \x15 — залишаємо лише результат
+      const text = rawText
+        .replace(/\x13[^\x13\x14\x15]*\x14/g, '')
+        .replace(/\x13[^\x13\x15]*\x15/g, '')
+        .replace(/[\x14\x15]/g, '')
+        .replace(/[\x0b\x0c\r]/g, '\n')
+        .replace(/[\x00-\x06\x08\x0e-\x1f]/g, '');
+
+      const result = { pairs: [], lines: [] };
+      let buffer = '';
+      let cells = [];
+      let afterCellMark = false;
+
+      for (const ch of text) {
+        if (ch === '\x07') {
+          if (afterCellMark) {
+            addTableRow(cells, result);
+            cells = [];
+            afterCellMark = false;
+          } else {
+            if (cells.length === 0) {
+              const parts = buffer.split('\n');
+              buffer = parts.pop();
+              result.lines.push(...parts);
+            }
+            cells.push(buffer.replace(/\n/g, ' '));
+            buffer = '';
+            afterCellMark = true;
+          }
+        } else {
+          buffer += ch;
+          afterCellMark = false;
+        }
+      }
+      if (cells.length) {
+        addTableRow(cells, result);
+      }
+      result.lines.push(...buffer.split('\n'));
+      return result;
+    }
+
+    // ---- .doc, який насправді є веб-сторінкою (Word "зберегти як .doc" у HTML) ----
+
+    function readHtmlDoc(html) {
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      const result = { pairs: [], lines: [] };
+      doc.querySelectorAll('script, style, noscript').forEach((el) => el.remove());
+
+      for (const tr of Array.from(doc.querySelectorAll('tr'))) {
+        const cells = Array.from(tr.children)
+          .filter((c) => c.tagName === 'TD' || c.tagName === 'TH')
+          .map((c) => c.textContent);
+        addTableRow(cells, result);
+      }
+      doc.querySelectorAll('table').forEach((t) => t.remove());
+      doc.querySelectorAll('br').forEach((br) => br.replaceWith('\n'));
+      doc.querySelectorAll('p, div, li, h1, h2, h3, h4, h5, h6').forEach((el) => el.append('\n'));
+      result.lines.push(...(doc.body ? doc.body.textContent : '').split('\n'));
+      return result;
+    }
+
+    // =========================================================================
+    // 12. ВСТАНОВЛЕННЯ НА ТЕЛЕФОН (PWA) ТА ВІДКРИТТЯ ФАЙЛІВ З "ПОДІЛИТИСЯ"
+    // =========================================================================
+    // Service worker (sw.js) приймає файл або посилання, надіслані через меню
+    // "Поділитися" / "Надіслати копію", кладе їх у кеш і відкриває сторінку з ?share=1.
+
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('./sw.js').catch((err) => console.error(err));
+    }
+
+    async function openSharedData() {
+      const params = new URLSearchParams(location.search);
+      if (!params.has('share') || !('caches' in window)) return;
+      history.replaceState(null, '', location.pathname);
+
+      const cache = await caches.open('wm-share');
+      const fileResponse = await cache.match('shared-file');
+      const textResponse = await cache.match('shared-text');
+      await cache.delete('shared-file');
+      await cache.delete('shared-text');
+
+      if (fileResponse) {
+        const name = decodeURIComponent(fileResponse.headers.get('x-file-name') || '');
+        const blob = await fileResponse.blob();
+        await openFileObject(new File([blob], name, { type: blob.type }));
+      } else if (textResponse) {
+        const text = await textResponse.text();
+        const link = text.match(/https?:\/\/\S+/);
+        const google = link ? parseGoogleUrl(link[0]) : null;
+        if (google) {
+          showToast('Відкриття документа Google...', '⏳');
+          await loadGoogleDoc(google);
+        } else {
+          parseAndLoadText(text, 'надісланий текст');
+        }
+      } else {
+        showToast('Не вдалося отримати надісланий файл.', '⚠️');
+      }
+    }
+
+    window.addEventListener('load', () => {
+      openSharedData();
+    });
+  </script>
+</body>
+</html>
